@@ -195,4 +195,44 @@ document.addEventListener('DOMContentLoaded', function () {
   sections.forEach(section => {
     observer.observe(section);
   });
+
+  // --- Lightbox Logic for Portfolio ---
+  const portfolioImages = document.querySelectorAll('#portfolio .mockup-frame img');
+  if (portfolioImages.length > 0) {
+    // Create lightbox element
+    const lightbox = document.createElement('div');
+    lightbox.id = 'lightbox';
+    lightbox.style.display = 'none';
+    lightbox.style.position = 'fixed';
+    lightbox.style.top = '0';
+    lightbox.style.left = '0';
+    lightbox.style.width = '100%';
+    lightbox.style.height = '100%';
+    lightbox.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+    lightbox.style.zIndex = '1001';
+    lightbox.style.cursor = 'pointer';
+    lightbox.style.justifyContent = 'center';
+    lightbox.style.alignItems = 'center';
+
+    const lightboxImage = document.createElement('img');
+    lightboxImage.style.maxWidth = '90%';
+    lightboxImage.style.maxHeight = '90%';
+    lightboxImage.style.boxShadow = '0 0 25px rgba(0,0,0,0.8)';
+
+    lightbox.appendChild(lightboxImage);
+    document.body.appendChild(lightbox);
+
+    portfolioImages.forEach(image => {
+      image.style.cursor = 'pointer';
+      image.addEventListener('click', e => {
+        e.stopPropagation();
+        lightboxImage.src = image.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+  }
 });

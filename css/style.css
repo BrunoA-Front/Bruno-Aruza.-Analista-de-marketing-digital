@@ -279,6 +279,11 @@ h5 {
   transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* Process Timeline Styles */
 .process-timeline {
   max-width: 600px;
@@ -520,4 +525,64 @@ h5 {
   50% {
     transform: translateY(-15px);
   }
+}
+
+/* --- Portfolio --- */
+.portfolio-card {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+#portfolio .card-title {
+  color: var(--light-text);
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.mockup-frame {
+  border: 1px solid var(--glass-border);
+  border-radius: 5px;
+  background-color: var(--glass-bg);
+  height: 250px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mockup-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.4s ease;
+}
+
+.mockup-frame:hover img {
+    transform: scale(1.05);
+}
+
+.mockup-frame .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 3rem 1.5rem 1.5rem 1.5rem;
+    opacity: 0;
+    transform: translateY(20%);
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.mockup-frame:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
 }
