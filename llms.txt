@@ -24,6 +24,7 @@
 
 ## Casos
 - Ingenera (ingeniería industrial): generación de oportunidades comerciales con prospección outbound.
+- PicallEx (software multinacional): como analista de marketing y ventas, estrategia de contenidos para redes, email marketing y blog, automatización del contacto con clientes con Manychat y seguimiento de prospectos en RD Station.
 - Fix Autopartes: orden del sistema de carga de productos y asesoramiento del proceso.
 - Parque Ecológico Río Cuarto: campaña en video para sumar voluntarios.
 - La Querencia Viajes: landing de ofertas de viaje, en colaboración con otro desarrollador.
