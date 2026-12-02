@@ -205,7 +205,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .tgal figure:not(.big) img{object-position:center 30%}
 .tgal figcaption{position:absolute;left:12px;bottom:12px;background:#0e0d12cc;padding:6px 12px;border-radius:99px;font-size:13px}
 #taller .reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:16px}
-@media(max-width:760px){.talk2{grid-template-columns:1fr}.tvid{max-width:340px;margin:0 auto;width:100%}}
+.talk2{height:clamp(460px,46vw,580px)}
+.tvid video{aspect-ratio:auto}
+.tgal{height:100%;min-height:0}
+.tgal figure{min-height:0}
+@media(max-width:760px){.talk2{grid-template-columns:1fr;height:auto}.tvid{max-width:340px;margin:0 auto;width:100%}.tvid video{aspect-ratio:9/16}.tgal{grid-template-rows:260px 200px}}
 
 /* testimonios */
 .hint{color:var(--mute);font-size:14px;margin-top:6px}
