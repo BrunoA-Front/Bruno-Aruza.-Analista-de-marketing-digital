@@ -192,44 +192,53 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .reels a{display:flex;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none}
 .reels a span{color:var(--vio2);flex:none}
 
+/* taller con video */
+.talk2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px;margin-top:26px;align-items:stretch}
+.tvid{border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.tvid video{width:100%;height:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.tgal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr;gap:16px}
+.tgal figure{margin:0;border-radius:16px;overflow:hidden;position:relative;min-height:180px}
+.tgal figure.big{grid-column:span 2}
+.tgal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tgal figure:hover img{transform:scale(1.05)}
+.tgal figure.big img{object-position:center 62%}
+.tgal figure:not(.big) img{object-position:center 30%}
+.tgal figcaption{position:absolute;left:12px;bottom:12px;background:#0e0d12cc;padding:6px 12px;border-radius:99px;font-size:13px}
+#taller .reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:16px}
+@media(max-width:760px){.talk2{grid-template-columns:1fr}.tvid{max-width:340px;margin:0 auto;width:100%}}
+
 /* testimonios */
 .hint{color:var(--mute);font-size:14px;margin-top:6px}
 
-/* autodiagnóstico */
+/* análisis exprés */
 .diag-band{background:radial-gradient(circle at 85% 10%,#2b1647 0%,var(--bg) 55%)}
-.diag{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
-.dq{display:grid;gap:14px}
-.qgroup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.qgroup h3{font-size:16px;color:var(--vio2);margin-bottom:6px}
-.q{padding:12px 0;border-top:1px solid var(--line)}
-.q:first-of-type{border-top:0}
-.q p{margin-bottom:10px;font-size:15.5px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:#121019;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.opts button:hover{border-color:var(--vio2);transform:translateY(-2px)}
-.opts button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff}
-.opts button:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
-.dres{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:16px}
-.meters{display:grid;gap:12px}
-.mrow{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;font-size:14px}
-.mrow b{font-family:Poppins;font-weight:600}
-.bar{height:12px;border-radius:99px;background:#2c2838;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--vio);transition:width .6s cubic-bezier(.23,1,.32,1),background .4s}
-.mrow.low .bar i{background:#ff5a6e}
-.mrow.low b{color:#ff8a98}
-.mrow span{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
-.verdict{background:#121019;border-radius:12px;padding:14px 16px;border-left:3px solid var(--vio)}
-.verdict.alert{border-left-color:#ff5a6e}
-.verdict b{display:block;font-family:Poppins;margin-bottom:4px}
-.verdict p{color:var(--mute);font-size:14.5px}
-.rubro{display:grid;gap:6px;font-size:14px;font-weight:600}
-.rubro span{color:var(--mute);font-weight:400}
-.rubro input,.rubro textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#121019;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
-.rubro input:focus,.rubro textarea:focus{outline:2px solid var(--vio2);border-color:transparent}
+.xp{max-width:760px;margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 20px 50px #0007}
+.xtop{display:flex;align-items:center;gap:14px;margin-bottom:22px;min-height:40px}
+.xback{background:none;border:0;color:var(--vio2);font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 0;min-height:40px}
+.xprog{flex:1;height:8px;border-radius:99px;background:#2c2838;overflow:hidden}
+.xprog i{display:block;height:100%;width:33%;background:var(--vio);border-radius:99px;transition:width .5s cubic-bezier(.23,1,.32,1)}
+.xstep{color:var(--mute);font-size:14px;white-space:nowrap}
+.xbody{animation:xin .45s ease both}
+@keyframes xin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.xbody h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:18px}
+.xopts{display:grid;gap:12px}
+.xopt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:64px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#121019;color:var(--ink);font:500 16px/1.4 Inter,sans-serif;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.xopt:hover{border-color:var(--vio2);transform:translateX(4px)}
+.xopt:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+.xopt .ic{flex:none;width:38px;height:38px;border-radius:50%;background:#8a2be22e;display:grid;place-items:center;font-size:18px}
+.xin{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#121019;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.xin:focus,.xmsg:focus{outline:2px solid var(--vio2);border-color:transparent}
+.xrow{display:flex;flex-wrap:wrap;gap:10px}
+.xskip{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;min-height:48px;padding:0 20px;font:500 15px Inter,sans-serif;cursor:pointer}
+.xres{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;margin-bottom:18px}
+.xres svg{width:150px;height:auto}
+.xres .tag{display:inline-block;font-size:13px;font-weight:600;color:#ff8a98;background:#ff5a6e22;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.xres p{color:var(--mute);font-size:15.5px;margin-top:8px}
+.xmsg{width:100%;font:15px/1.5 Inter,sans-serif;color:var(--ink);background:#121019;border:1px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical;margin:6px 0 14px}
+.xlbl{font-size:14px;font-weight:600}
 .wide{width:100%;justify-content:center}
-.btn.disabled{opacity:.45;pointer-events:none}
-.dnote{color:var(--mute);font-size:13px;text-align:center}
-@media(max-width:860px){.diag{grid-template-columns:1fr}.dres{position:static}}
+.dnote{display:block;color:var(--mute);font-size:13px;text-align:center;margin-top:8px}
+@media(max-width:600px){.xres{grid-template-columns:1fr}.xres svg{width:130px;margin:0 auto}}
 
 /* --- animaciones recuperadas de la web anterior --- */
 /* aparición al hacer scroll */
@@ -337,7 +346,7 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
  <div class="wrap">
   <a class="logo" href="#inicio">Bruno <span>Aruza</span></a>
   <div class="links">
-   <a href="#metodo">Método</a><a href="#diagnostico">Autodiagnóstico</a><a href="#servicios">Cómo te ayudo</a><a href="#casos">Casos</a><a href="#sobre-mi">Sobre mí</a>
+   <a href="#metodo">Método</a><a href="#diagnostico">Análisis exprés</a><a href="#servicios">Cómo te ayudo</a><a href="#casos">Casos</a><a href="#sobre-mi">Sobre mí</a>
   </div>
   <a class="btn main" href="https://wa.me/5493585328363?text=Hola%20Bruno%2C%20vengo%20de%20tu%20web%20y%20quiero%20agendar%20la%20primera%20reuni%C3%B3n" target="_blank" rel="noopener">Primera reunión sin cargo</a>
  </div>
@@ -351,7 +360,7 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
   <p class="sub">Ayudo a negocios que ya facturan a mejorar su producción, su marketing y sus ventas, con estrategia y con la tecnología justa para que todo funcione mejor.</p>
   <div class="cta">
    <a class="btn main" href="https://wa.me/5493585328363?text=Hola%20Bruno%2C%20vengo%20de%20tu%20web%20y%20quiero%20agendar%20la%20primera%20reuni%C3%B3n" target="_blank" rel="noopener">Agendá tu primera reunión sin cargo</a>
-   <a class="btn ghost" href="#diagnostico">Hacé el autodiagnóstico</a>
+   <a class="btn ghost" href="#diagnostico">Hacé el análisis exprés</a>
   </div>
   <small>Salís de la primera reunión sabiendo cómo está tu negocio hoy y qué cambiar para llegar a tu objetivo.</small>
  </div>
@@ -426,18 +435,11 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
 
 <section class="band diag-band" id="diagnostico">
  <div class="wrap">
-  <h2>Autodiagnóstico: ¿qué parte de tu sistema está fallando?</h2>
-  <p class="lead">Respondé 6 preguntas rápidas sobre tu negocio. Vas a ver en vivo cómo está cada parte y te armo un mensaje para que me lo mandes por WhatsApp.</p>
-  <div class="diag">
-   <div class="dq" id="dq"></div>
-   <aside class="dres" aria-live="polite">
-    <div class="meters" id="meters"></div>
-    <div class="verdict" id="verdict"><b>Empezá a responder</b><p>A medida que contestes, se va a marcar la parte más débil de tu sistema.</p></div>
-    <label class="rubro">¿De qué rubro es tu negocio? <span>(opcional)</span><input id="rubro" type="text" placeholder="Ej.: ferretería, indumentaria, gastronomía"></label>
-    <label class="rubro">Tu mensaje para mí<textarea id="dmsg" rows="5"></textarea></label>
-    <a class="btn main wide" id="dsend" href="#" target="_blank" rel="noopener">Enviarme el resultado por WhatsApp</a>
-    <small class="dnote">Podés editar el mensaje antes de enviarlo.</small>
-   </aside>
+  <h2>Análisis exprés de tu negocio</h2>
+  <p class="lead">Tres preguntas, menos de un minuto. Te muestro qué parte de tu sistema está fallando y te armo un mensaje para que me lo mandes por WhatsApp.</p>
+  <div class="xp" id="xp">
+   <div class="xtop"><button type="button" class="xback" id="xback" hidden>← Volver</button><div class="xprog"><i id="xbar"></i></div><span class="xstep" id="xstep">1 de 3</span></div>
+   <div class="xbody" id="xbody"></div>
   </div>
  </div>
 </section>
@@ -471,7 +473,7 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
   <h2>Casos</h2>
   <p class="lead">Algunos negocios y proyectos donde trabajé, ordenados según la parte del sistema que mejoramos.</p>
   <div class="cases">
-   <article class="case"><div class="top"><img src="logos de marcas/logoIngenera.png.webp" alt="Logo de Ingenera"></div><div class="bd"><span class="pill">Ventas</span><h3>Ingenera · Ingeniería industrial</h3><p>Genero oportunidades comerciales con prospección outbound: reuniones con empresas industriales que terminan en pedidos de cotización de ingeniería.</p></div></article>
+   <article class="case"><div class="top"><img src="logos de marcas/logoIngenera.png.webp" alt="Logo de Ingenera"></div><div class="bd"><span class="pill">Marketing y ventas</span><h3>Ingenera · Ingeniería industrial</h3><p>Lideré la estrategia de posicionamiento y crecimiento: plan de internacionalización de sus servicios de ingeniería con outbound y prospección activa, campañas en Meta, Google y LinkedIn Ads, gestión del pipeline comercial en HubSpot, contenido, newsletters y redes para fortalecer la marca, y seguimiento de indicadores para decidir con datos.</p></div></article>
    <article class="case"><div class="top"><img src="Logos de las empresas tecnologicas en las que trabaje/logo picallex 2.png" alt="Logo de PicallEx"></div><div class="bd"><span class="pill">Marketing y ventas</span><h3>PicallEx · Software multinacional</h3><p>Como analista de marketing y ventas, armé la estrategia de contenidos para redes, email marketing y blog, automaticé el contacto con clientes con Manychat y hice el seguimiento de prospectos en RD Station, alineado con los equipos de ventas y desarrollo.</p></div></article>
    <article class="case"><div class="top"><img src="logos de marcas/logo fix autopartes.png" alt="Logo de Fix Autopartes"></div><div class="bd"><span class="pill">Producción y procesos</span><h3>Fix Autopartes</h3><p>Ordenamos el sistema de carga de productos y los asesoré en cómo llevar ese proceso.</p></div></article>
    <article class="case"><div class="top"><img src="logos de marcas/logo parque ecologico rio cuarto.png" alt="Logo del Parque Ecológico Urbano de Río Cuarto"></div><div class="bd"><span class="pill">Marketing</span><h3>Parque Ecológico Río Cuarto</h3><p>Campaña en video para sumar voluntarios a un parque ecológico sin fines de lucro.</p></div></article>
@@ -483,20 +485,21 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
 </section>
 
 <section class="band alt" id="taller">
- <div class="wrap talk">
-  <div class="ph">
-   <img src="imagenes/bruno dando una charla a color con pose de orador.jpg" alt="Bruno dando el taller">
-   <img src="imagenes/bruno dando una charla a color.jpg" alt="Bruno frente al público">
-   <img src="imagenes/bruno dando una charla a color con pose de orador 2.jpg" alt="Bruno explicando una diapositiva">
-  </div>
-  <div>
-   <h2>Taller "Más clientes, menos estrés"</h2>
-   <div class="meta"><span>Paseo de la Ribera, Río Cuarto</span><span>2025</span><span>Organizado por mí</span></div>
-   <p class="lead">Un taller para personas que venden por WhatsApp: cómo responder mejor, organizar las consultas y convertir más mensajes en ventas.</p>
-   <div class="reels">
-    <a href="https://www.instagram.com/brunomarketinglab/reel/DPkF7oukubs/" target="_blank" rel="noopener">Optimizar tus chats es esencial para tus ventas <span>Ver fragmento ↗</span></a>
-    <a href="https://www.instagram.com/brunomarketinglab/reel/DPeo3bZDc-N/" target="_blank" rel="noopener">La base que aumenta el éxito de tu negocio <span>Ver fragmento ↗</span></a>
+ <div class="wrap">
+  <h2>Taller "Más clientes, menos estrés"</h2>
+  <div class="meta"><span>Paseo de la Ribera, Río Cuarto</span><span>2025</span><span>Organizado por mí</span></div>
+  <p class="lead">Un taller para personas que venden por WhatsApp: cómo responder mejor, organizar las consultas, detectar los puntos de fuga de una venta y convertir más mensajes en clientes.</p>
+  <div class="talk2">
+   <div class="tvid"><video controls preload="none" playsinline poster="taller/portada-video.jpg" src="taller/taller-mas-clientes-menos-estres.mp4"></video></div>
+   <div class="tgal">
+    <figure class="big"><img src="taller/grupo-certificados.jpg" alt="Participantes del taller con sus certificados junto a Bruno" loading="lazy"><figcaption>Participantes con sus certificados</figcaption></figure>
+    <figure><img src="taller/reducir-el-estres.jpg" alt="Bruno explicando cómo reducir el estrés en la atención por WhatsApp" loading="lazy"></figure>
+    <figure><img src="taller/puntos-de-fuga.jpg" alt="Bruno explicando los puntos de fuga de una venta" loading="lazy"></figure>
    </div>
+  </div>
+  <div class="reels">
+   <a href="https://www.instagram.com/brunomarketinglab/reel/DPkF7oukubs/" target="_blank" rel="noopener">Optimizar tus chats es esencial para tus ventas <span>Ver fragmento ↗</span></a>
+   <a href="https://www.instagram.com/brunomarketinglab/reel/DPeo3bZDc-N/" target="_blank" rel="noopener">La base que aumenta el éxito de tu negocio <span>Ver fragmento ↗</span></a>
   </div>
  </div>
 </section>
@@ -580,7 +583,7 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
  // 1. Aparición de secciones al hacer scroll
- const sel = '.band h2, .band .lead, .fit > div, .notfor, .sys, .step, .ally, .case, .talk .ph, .reels, .about img, .tl li, .faq details, .close .cta, .cta-img';
+ const sel = '.band h2, .band .lead, .fit > div, .notfor, .sys, .step, .ally, .case, .tvid, .tgal figure, .reels, .xp, .about img, .tl li, .faq details, .close .cta, .cta-img';
  document.querySelectorAll(sel).forEach(el => el.classList.add('fade-in-section'));
  const io = new IntersectionObserver((entries, obs) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
@@ -633,92 +636,94 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
   });
  });
 
- // 5. Autodiagnóstico del sistema de negocio
- const PARTS = {
-  produccion: { name: 'Producción', tip: 'Tus procesos internos (stock, pedidos, carga de productos, logística) te están frenando. Ordenarlos libera tiempo y evita errores que terminan en clientes perdidos.' },
-  marketing: { name: 'Marketing', tip: 'A tu negocio le cuesta que lo encuentren y lo elijan. Trabajar Google Maps, tu presencia web y tus redes puede traerte más consultas reales.' },
-  ventas: { name: 'Ventas', tip: 'Las consultas llegan, pero se pierden en el camino. Mejorar la respuesta por WhatsApp y el seguimiento puede convertir más mensajes en ventas.' }
+ // 5. Análisis exprés: una pregunta por pantalla
+ const XP = {
+  ventas: {
+   label: 'Me llegan consultas, pero no se convierten en ventas', ic: '💬', name: 'Ventas',
+   q: '¿Cuál de estas situaciones se parece más a la tuya?',
+   opts: [
+    ['Me llegan 300 consultas y solo salen 2 ventas.', 'La mayoría de las consultas se enfría antes de comprar. Ahí suele faltar una respuesta rápida, un guion claro y un seguimiento ordenado.'],
+    ['Paso el precio y la gente deja de responder.', 'El problema no suele ser el precio, sino que el cliente no llegó a ver el valor antes de recibirlo. Se trabaja cómo y cuándo presentar la propuesta.'],
+    ['Me compran una sola vez y no vuelven: casi todos son clientes nuevos.', 'Estás pagando una y otra vez por conseguir clientes que después se pierden. Una base de datos y un sistema de recompra cambian eso.']
+   ]
+  },
+  marketing: {
+   label: 'No me llegan suficientes clientes nuevos', ic: '📍', name: 'Marketing',
+   q: '¿Cuál de estas situaciones se parece más a la tuya?',
+   opts: [
+    ['Hago 2 o 3 ventas por semana y necesito por lo menos 10.', 'Te faltan consultas que entren todos los días. Hay que ordenar de dónde llegan hoy tus clientes y abrir canales que trabajen por vos.'],
+    ['Publico en redes todos los días y casi nadie me escribe.', 'El contenido no está llevando a la acción. Se ajusta qué mostrás, a quién le hablás y cómo invitás a escribirte.'],
+    ['Si me buscan en Google no aparezco, o aparece la competencia.', 'Te están eligiendo antes de conocerte. Google Maps y una presencia web clara son lo primero a trabajar.']
+   ]
+  },
+  produccion: {
+   label: 'Vendo, pero el día a día me desborda: stock, pedidos, entregas', ic: '📦', name: 'Producción',
+   q: '¿Cuál de estas situaciones se parece más a la tuya?',
+   opts: [
+    ['Me quedo sin stock de lo que más vendo, o tengo de más lo que no sale.', 'Sin un control de stock real perdés ventas y plata inmovilizada. Ordenarlo es el primer paso.'],
+    ['Los pedidos se me mezclan y hay errores en las entregas.', 'Cada error de entrega te cuesta un cliente. Un proceso claro de pedidos y despacho lo resuelve.'],
+    ['Todo depende de mí: si no estoy, el negocio se frena.', 'Tu negocio necesita procesos que funcionen sin vos. Se documentan y se automatizan las tareas repetitivas.']
+   ]
+  }
  };
- const QS = [
-  ['produccion', 'Sé en todo momento qué stock tengo y qué me falta.'],
-  ['produccion', 'Mis procesos (carga de productos, pedidos, entregas) están ordenados y no dependen de mi memoria.'],
-  ['marketing', 'Mis clientes me encuentran fácil en Google Maps o en internet.'],
-  ['marketing', 'Mis redes o mi publicidad me traen consultas de clientes reales.'],
-  ['ventas', 'Respondo rápido todas las consultas que me llegan por WhatsApp.'],
-  ['ventas', 'Hago seguimiento a quien consultó y no compró.']
- ];
- const OPTS = [['Sí', 2], ['A veces', 1], ['No', 0]];
- const answers = new Array(QS.length).fill(null);
- const dq = document.getElementById('dq');
- if (dq) {
-  dq.innerHTML = Object.keys(PARTS).map(k => `<div class="qgroup"><h3>${PARTS[k].name}</h3>${
-   QS.map(([p, t], i) => p !== k ? '' : `<div class="q"><p>${t}</p><div class="opts" role="group" aria-label="${t}">${
-    OPTS.map(([l, v]) => `<button type="button" data-q="${i}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')
-   }</div></div>`).join('')}</div>`).join('');
-  const meters = document.getElementById('meters');
-  meters.innerHTML = Object.keys(PARTS).map(k => `<div class="mrow" id="m-${k}"><b>${PARTS[k].name}</b><div class="bar"><i></i></div><span>–</span></div>`).join('');
-  const verdict = document.getElementById('verdict'), msg = document.getElementById('dmsg'), rubro = document.getElementById('rubro'), send = document.getElementById('dsend');
-  let edited = false;
-  msg.addEventListener('input', () => { edited = true; updateLink(); });
-  rubro.addEventListener('input', () => { edited = false; render(); });
-  const scores = () => {
-   const out = {};
-   Object.keys(PARTS).forEach(k => {
-    const idx = QS.map((q, i) => q[0] === k ? i : -1).filter(i => i >= 0);
-    const done = idx.filter(i => answers[i] !== null);
-    out[k] = done.length ? Math.round(done.reduce((s, i) => s + answers[i], 0) / (done.length * 2) * 100) : null;
-   });
-   return out;
+ const xbody = document.getElementById('xbody');
+ if (xbody) {
+  const xbar = document.getElementById('xbar'), xstep = document.getElementById('xstep'), xback = document.getElementById('xback');
+  const st = { step: 1, part: null, sit: null, rubro: '' };
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const diagram = part => {
+   const c = k => k === part ? '#ff5a6e' : '#6a1fb8';
+   return `<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M78 52 Q46 80 46 110 M70 150 Q100 168 130 150 M154 110 Q154 80 122 52" fill="none" stroke="#6c6380" stroke-width="2" stroke-dasharray="4 5"/>
+    <circle cx="100" cy="36" r="30" fill="${c('marketing')}"/><text x="100" y="40" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="11" font-weight="600">Marketing</text>
+    <circle cx="44" cy="136" r="30" fill="${c('produccion')}"/><text x="44" y="140" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="11" font-weight="600">Producción</text>
+    <circle cx="156" cy="136" r="30" fill="${c('ventas')}"/><text x="156" y="140" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="11" font-weight="600">Ventas</text></svg>`;
   };
-  function updateLink() {
-   send.href = 'https://wa.me/5493585328363?text=' + encodeURIComponent(msg.value);
-  }
-  function render() {
-   const s = scores();
-   const answered = answers.filter(a => a !== null).length;
-   const valid = Object.keys(s).filter(k => s[k] !== null);
-   const min = valid.length ? Math.min(...valid.map(k => s[k])) : null;
-   const weakest = valid.filter(k => s[k] === min);
-   Object.keys(PARTS).forEach(k => {
-    const row = document.getElementById('m-' + k);
-    row.querySelector('i').style.width = (s[k] ?? 0) + '%';
-    row.querySelector('span').textContent = s[k] === null ? '–' : s[k] + '%';
-    row.classList.toggle('low', s[k] !== null && answered === QS.length && weakest.includes(k) && min < 100);
-   });
-   const rb = rubro.value.trim();
-   const neg = rb ? `Tengo un negocio de ${rb}.` : 'Tengo un negocio.';
-   let text;
-   if (answered < QS.length) {
-    verdict.className = 'verdict';
-    verdict.innerHTML = `<b>Vas ${answered} de ${QS.length}</b><p>Respondé todas para ver qué parte de tu sistema está más débil.</p>`;
-    text = `Hola Bruno, vengo de tu web. ${neg} Quiero agendar la primera reunión sin cargo para ver qué parte de mi sistema está fallando.`;
-    send.classList.toggle('disabled', answered === 0);
-   } else if (min === 100) {
-    verdict.className = 'verdict';
-    verdict.innerHTML = `<b>Tu sistema está bien encaminado</b><p>Las tres partes funcionan. En la primera reunión podemos ver cómo hacerlo crecer.</p>`;
-    text = `Hola Bruno, hice el autodiagnóstico en tu web. ${neg} Me dio bien en producción (${s.produccion}%), marketing (${s.marketing}%) y ventas (${s.ventas}%). Me gustaría agendar la primera reunión sin cargo para ver cómo seguir creciendo.`;
-    send.classList.remove('disabled');
+  const message = () => {
+   const P = XP[st.part], sit = P.opts[st.sit][0];
+   const neg = st.rubro ? `Tengo un negocio de ${st.rubro}.` : 'Tengo un negocio.';
+   return `Hola Bruno, hice el análisis exprés en tu web. ${neg} Lo que me pasa es esto: "${sit}" Me salió que la parte que más falla es ${P.name.toLowerCase()}. Quiero agendar la primera reunión sin cargo para verlo.`;
+  };
+  function show() {
+   xbody.style.animation = 'none'; void xbody.offsetWidth; xbody.style.animation = '';
+   xbar.style.width = (st.step === 4 ? 100 : st.step * 25) + '%';
+   xstep.textContent = st.step === 4 ? 'Resultado' : `${st.step} de 3`;
+   xback.hidden = st.step === 1;
+   if (st.step === 1) {
+    xbody.innerHTML = `<h3>¿Cuál de estos tres problemas te resuena más?</h3><div class="xopts">${
+     Object.keys(XP).map(k => `<button type="button" class="xopt" data-part="${k}"><span class="ic">${XP[k].ic}</span>${XP[k].label}</button>`).join('')}</div>`;
+   } else if (st.step === 2) {
+    const P = XP[st.part];
+    xbody.innerHTML = `<h3>${P.q}</h3><div class="xopts">${
+     P.opts.map((o, i) => `<button type="button" class="xopt" data-sit="${i}"><span class="ic">${i + 1}</span>${o[0]}</button>`).join('')}</div>`;
+   } else if (st.step === 3) {
+    xbody.innerHTML = `<h3>¿De qué rubro es tu negocio?</h3><input class="xin" id="xrubro" type="text" placeholder="Ej.: ferretería, indumentaria, gastronomía" value="${esc(st.rubro)}">
+     <div class="xrow"><button type="button" class="btn main" id="xnext">Ver mi resultado</button><button type="button" class="xskip" id="xskip">Saltear</button></div>`;
+    const inp = document.getElementById('xrubro');
+    inp.focus({ preventScroll: true });
+    const go = () => { st.rubro = inp.value.trim(); st.step = 4; show(); };
+    document.getElementById('xnext').onclick = go;
+    document.getElementById('xskip').onclick = () => { st.rubro = ''; st.step = 4; show(); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
    } else {
-    const names = weakest.map(k => PARTS[k].name);
-    const label = names.length > 1 ? names.slice(0, -1).join(', ') + ' y ' + names.at(-1) : names[0];
-    verdict.className = 'verdict alert';
-    verdict.innerHTML = `<b>Lo que más está fallando: ${label}</b><p>${weakest.map(k => PARTS[k].tip).join(' ')}</p>`;
-    text = `Hola Bruno, hice el autodiagnóstico en tu web. ${neg} Me salió que lo que más está fallando es ${label.toLowerCase()} (producción ${s.produccion}%, marketing ${s.marketing}%, ventas ${s.ventas}%). Me gustaría agendar la primera reunión sin cargo para verlo.`;
-    send.classList.remove('disabled');
+    const P = XP[st.part];
+    xbody.innerHTML = `<div class="xres">${diagram(st.part)}<div><span class="tag">Lo que más está fallando</span><h3 style="margin:0">${P.name}</h3><p>${P.opts[st.sit][1]}</p></div></div>
+     <label class="xlbl" for="xmsg">Tu mensaje para mí (podés editarlo)</label><textarea class="xmsg" id="xmsg" rows="5"></textarea>
+     <a class="btn main wide" id="xsend" href="#" target="_blank" rel="noopener">Enviarme el resultado por WhatsApp</a>
+     <small class="dnote">En la primera reunión, sin cargo, lo vemos en detalle.</small>`;
+    const ta = document.getElementById('xmsg'), a = document.getElementById('xsend');
+    ta.value = message();
+    const upd = () => { a.href = 'https://wa.me/5493585328363?text=' + encodeURIComponent(ta.value); };
+    ta.addEventListener('input', upd); upd();
    }
-   if (!edited) msg.value = text;
-   updateLink();
   }
-  dq.addEventListener('click', e => {
-   const b = e.target.closest('button[data-q]');
-   if (!b) return;
-   const q = +b.dataset.q;
-   answers[q] = +b.dataset.v;
-   b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-   edited = false;
-   render();
+  xbody.addEventListener('click', e => {
+   const b = e.target.closest('.xopt'); if (!b) return;
+   if (b.dataset.part) { st.part = b.dataset.part; st.sit = null; st.step = 2; }
+   else if (b.dataset.sit) { st.sit = +b.dataset.sit; st.step = 3; }
+   show();
   });
-  render();
+  xback.addEventListener('click', () => { if (st.step > 1) { st.step--; show(); } });
+  show();
  }
 
  // 4. Tarjetas 3D con parallax (servicios)
