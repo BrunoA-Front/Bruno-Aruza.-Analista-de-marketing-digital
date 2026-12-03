@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTEDHLNQV5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTEDHLNQV5');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zni5vek9ne");
+</script>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="vVN-hHeWJ2DxnFc1SnW_HWGhnSoOHf_qv5gIVdaV3bs" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bruno Aruza | Consultor de negocios: producción, marketing y ventas</title>
 <meta name="description" content="Bruno Aruza, consultor en Río Cuarto, Córdoba. Ayudo a negocios que ya facturan a encontrar qué parte de su sistema está fallando (producción, marketing o ventas) y a mejorarla con estrategia y tecnología.">
@@ -747,6 +764,24 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
   });
  }
 }
+</script>
+<script>
+// Medición de clics en contactos (GA4 + Clarity)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a');
+  if (!a || !a.href) return;
+  var href = a.href, tipo = null;
+  if (href.indexOf('wa.me') > -1) tipo = 'whatsapp';
+  else if (href.indexOf('mailto:') === 0) tipo = 'email';
+  else if (href.indexOf('linkedin.com') > -1) tipo = 'linkedin';
+  if (!tipo) return;
+  var sec = a.closest('section,header,footer');
+  var lugar = a.id === 'xsend' ? 'diagnostico_resultado' : (a.classList.contains('wa') ? 'boton_flotante' : (sec && sec.id) || 'otro');
+  if (typeof gtag === 'function') {
+    gtag('event', tipo === 'linkedin' ? 'click_linkedin' : 'generate_lead', { method: tipo, link_location: lugar });
+  }
+  if (typeof clarity === 'function') { clarity('event', 'contacto_' + tipo); }
+});
 </script>
 </body>
 </html>
