@@ -147,8 +147,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 
 /* hero */
 .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;padding:80px max(5vw,18px);background:#000}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 25%;opacity:.45}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0d12 0%,#0e0d12d9 40%,#0e0d1233 100%)}
+.hero .slides{position:absolute;inset:0;overflow:hidden}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p);opacity:0;transition:opacity 1.4s ease}
+.hero .slides img.on{opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0d12 0%,#0e0d12f2 34%,#0e0d1299 52%,#0e0d1200 72%)}
+.hero h1{max-width:620px}.hero p.sub{max-width:520px}
 .hero .wrap{position:relative;z-index:1;width:100%}
 .hero .tag{display:inline-block;font-size:14px;color:var(--vio2);margin-bottom:18px;font-weight:600}
 .hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:800;max-width:780px}
@@ -354,8 +357,12 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
 }
 @media(max-width:600px){
  nav .btn{display:none}
- .hero{min-height:auto;padding-top:64px}
- .hero::after{background:linear-gradient(180deg,#0e0d12cc,#0e0d12f2)}
+ .hero{min-height:auto;flex-direction:column;align-items:stretch;padding-top:0}
+ .hero .slides{position:relative;height:360px;margin:0 calc(-1*max(5vw,18px))}
+ .hero .slides img{object-position:var(--pm)}
+ .hero .slides img.on{opacity:1}
+ .hero::after{background:linear-gradient(180deg,#0e0d1200 0px,#0e0d1200 240px,#0e0d12 360px,#0e0d12 100%)}
+ .hero .wrap{margin-top:-30px}
  .btn{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -374,7 +381,11 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
 </nav>
 
 <header class="hero" id="inicio">
- <img class="bg" src="imagenes/bruno dando una charla a color con pose de orador blanco y negro.jpg" alt="">
+ <div class="slides" aria-hidden="true">
+  <img class="on" src="imagenes/hero-1-taller.jpg" alt="" style="--p:70% 30%;--pm:66% 20%" fetchpriority="high">
+  <img src="imagenes/hero-2-picallex.jpg" alt="" style="--p:70% 30%;--pm:66% 20%">
+  <img src="imagenes/hero-3-ingenera.jpg" alt="" style="--p:66% 20%;--pm:84% 10%">
+ </div>
  <div class="wrap">
   <span class="tag">Consultor de negocios · Río Cuarto, Córdoba</span>
   <h1>Tu negocio es un sistema. <em>Encontremos qué parte está fallando.</em></h1>
@@ -764,6 +775,14 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
   });
  }
 }
+</script>
+<script>
+// Carrusel del hero
+(function(){
+  var imgs=document.querySelectorAll('.hero .slides img'), i=0;
+  if(imgs.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); }, 5000);
+})();
 </script>
 <script>
 // Medición de clics en contactos (GA4 + Clarity)
