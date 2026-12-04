@@ -168,12 +168,38 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .notfor{margin-top:22px;color:var(--mute);font-size:15px;border-left:3px solid var(--vio);padding-left:14px}
 
 /* método */
-.method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
-.sys{width:100%;max-width:520px;margin:0 auto}
-.steps{display:grid;gap:18px;margin-top:28px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px}
-.step i{width:44px;height:44px;border-radius:50%;background:var(--vio);display:grid;place-items:center;font-style:normal;font-family:Poppins;font-weight:700}
+/* ===== MÉTODO: RECORRIDO DEL CLIENTE ===== */
+.method{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.sysbox{position:relative}
+.iso{width:100%;max-width:720px;margin:0 auto;display:block;overflow:visible;touch-action:manipulation}
+.iso #mtScene{transition:transform .4s ease-out}
+.iso .bub text{font:600 12px Poppins,sans-serif}
+.iso .face{font:700 12px Poppins,sans-serif;letter-spacing:.02em}
+.iso .pop{font:700 15px Poppins,sans-serif}
+.status{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;text-align:center;color:var(--mute);font-size:15px;margin-top:4px}
+.status b{color:var(--ink)}
+.status i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--vio2)}
+.status.ok i{background:var(--ok)}.status.bad i{background:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.chips button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.chips button:hover{border-color:var(--vio2)}
+.chips button[aria-pressed=true]{background:var(--vio);border-color:var(--vio)}
+.chips button:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
+
+/* pasos */
+.steps{position:relative;display:grid;gap:18px;margin-top:28px}
+.steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.steps .rail{position:absolute;left:21px;top:22px;width:2px;height:0;background:linear-gradient(var(--vio2),var(--vio));transition:height 1.4s ease}
+.steps.in .rail{height:calc(100% - 44px)}
+.step{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:12px;margin:-12px;border-radius:14px;border:1px solid transparent;transition:background .3s,border-color .3s,transform .3s}
+.step:hover{background:var(--card);border-color:var(--line)}
+.step i{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-family:Poppins;font-weight:700;transition:background .4s,border-color .4s,box-shadow .4s}
+.steps.in .step i{background:var(--vio);border-color:var(--vio)}
+.steps.in .step:nth-child(3) i{transition-delay:.45s}
+.steps.in .step:nth-child(4) i{transition-delay:.9s}
+.step:hover i{box-shadow:0 0 0 6px #8a2be233}
 .step p{color:var(--mute)}
+@media(max-width:600px){.iso{width:calc(100% + 2*max(5vw,18px));max-width:none;margin:0 calc(-1*max(5vw,18px))}}
 
 /* servicios */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:36px}
@@ -429,34 +455,27 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
 
 <section class="band alt" id="metodo">
  <div class="wrap method">
-  <svg class="sys" viewBox="0 0 520 470" role="img" aria-label="Diagrama: el negocio como sistema de producción, marketing y ventas">
-   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d4cf0"/><stop offset="1" stop-color="#6a1fb8"/></linearGradient>
-    <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6c6380"/></marker>
-   </defs>
-   <path d="M215 105 Q120 150 120 270" fill="none" stroke="#6c6380" stroke-width="3" stroke-dasharray="6 7" marker-end="url(#ar)"/>
-   <path d="M175 355 Q260 410 345 355" fill="none" stroke="#6c6380" stroke-width="3" stroke-dasharray="6 7" marker-end="url(#ar)"/>
-   <path d="M400 270 Q400 150 305 105" fill="none" stroke="#6c6380" stroke-width="3" stroke-dasharray="6 7" marker-end="url(#ar)"/>
-   <circle cx="260" cy="230" r="62" fill="#1d1a26" stroke="#8a2be2" stroke-width="2"/>
-   <text x="260" y="224" text-anchor="middle" fill="#f3f1f7" font-family="Poppins" font-weight="700" font-size="19">¿Cuál</text>
-   <text x="260" y="248" text-anchor="middle" fill="#f3f1f7" font-family="Poppins" font-weight="700" font-size="19">falla?</text>
-   <g>
-    <circle cx="260" cy="72" r="58" fill="url(#g)"/>
-    <text x="260" y="78" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="600" font-size="17">Marketing</text>
-   </g>
-   <g>
-    <circle cx="120" cy="320" r="58" fill="url(#g)"/>
-    <text x="120" y="326" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="600" font-size="17">Producción</text>
-   </g>
-   <g>
-    <circle cx="400" cy="320" r="58" fill="url(#g)"/>
-    <text x="400" y="326" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="600" font-size="17">Ventas</text>
-   </g>
-  </svg>
+  <div class="sysbox">
+   <svg class="iso" id="mtIso" viewBox="-262 -230 440 318" role="img" aria-label="Escena isométrica: marketing atrae clientes con una pantalla, un micrófono y un imán; entran por la puerta, compran en ventas y reciben cajas que llegan desde producción">
+    <defs>
+     <radialGradient id="mtFloor"><stop offset="0" stop-color="#8a2be2" stop-opacity=".25"/><stop offset="1" stop-color="#8a2be2" stop-opacity="0"/></radialGradient>
+     <filter id="mtSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g id="mtScene"></g>
+   </svg>
+   <p class="status" id="mtStatus" aria-live="polite"><i></i><span>Abrimos el negocio…</span></p>
+   <div class="chips" id="mtChips">
+    <button data-c="ok">Todo funciona</button>
+    <button data-c="mkt">Falla marketing</button>
+    <button data-c="vta">Falla ventas</button>
+    <button data-c="prod">Falla producción</button>
+   </div>
+  </div>
   <div>
    <h2>Mi método: ver tu negocio como un sistema</h2>
    <p class="lead">Todo negocio funciona con tres partes conectadas: producción, marketing y ventas. Cuando una falla, las otras dos lo sienten. Mi trabajo es encontrar cuál es y mejorar ese proceso.</p>
-   <div class="steps">
+   <div class="steps" id="mtSteps">
+    <span class="rail"></span>
     <div class="step"><i>1</i><div><h3>Primera reunión sin cargo</h3><p>Analizamos cómo estás llevando hoy el negocio y salís con una idea clara de qué cambios generales hacen falta para llegar a tu objetivo.</p></div></div>
     <div class="step"><i>2</i><div><h3>Plan sobre la parte que falla</h3><p>Acordamos qué mejorar primero: un proceso de producción, tu presencia digital o tu forma de vender y hacer seguimiento.</p></div></div>
     <div class="step"><i>3</i><div><h3>Seguimiento</h3><p>Te acompaño con los tiempos que pactemos, y si hace falta tecnología, te conecto con el equipo indicado.</p></div></div>
@@ -615,7 +634,7 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
  // 1. Aparición de secciones al hacer scroll
- const sel = '.band h2, .band .lead, .fit > div, .notfor, .sys, .step, .ally, .case, .tvid, .tgal figure, .reels, .xp, .about img, .tl li, .faq details, .close .cta, .cta-img';
+ const sel = '.band h2, .band .lead, .fit > div, .notfor, .sysbox, .step, .ally, .case, .tvid, .tgal figure, .reels, .xp, .about img, .tl li, .faq details, .close .cta, .cta-img';
  document.querySelectorAll(sel).forEach(el => el.classList.add('fade-in-section'));
  const io = new IntersectionObserver((entries, obs) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
@@ -774,6 +793,286 @@ footer{padding:40px max(5vw,18px);border-top:1px solid var(--line);text-align:ce
    w.addEventListener('mouseleave', () => { t = setTimeout(() => { card.style.transform = ''; bg.style.transform = ''; }, 1000); });
   });
  }
+}
+</script>
+<script>
+// Escena isométrica de "Mi método"
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = 24, C = Math.cos(Math.PI / 6), Z = .7;              // Z = altura del tablero
+const P = (x, y, z = 0) => [(x - y) * C * S, (x + y) * .5 * S - z * S];
+const pts = a => a.map(p => P(...p).map(v => v.toFixed(1)).join(',')).join(' ');
+const PAL = {
+ base: ['#2a2538', '#221d30', '#19151f'], vio: ['#b27cff', '#7b33dd', '#5b1fae'], white: ['#f4f0fb', '#cfc6e2', '#a99dc4'],
+ bad: ['#ff9478', '#e2533f', '#ad3527'], grey: ['#6d6680', '#4d475c', '#3a3547'], box: ['#f2c27b', '#d79a45', '#b27a2f'],
+ boxBad: ['#c9a27a', '#9b7650', '#7a5a3a'], wood: ['#8d79b8', '#6a5896', '#544578'], red: ['#ff5a6e', '#d63a50', '#a82a3d'], steel: ['#e8e6ef', '#b9b4c8', '#8f89a3']
+};
+const prism = (cx, cy, w, d, z0, h, c, op = 1) => {
+ const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - d / 2, y1 = cy + d / 2, z1 = z0 + h;
+ return `<g opacity="${op}"><polygon fill="${c[1]}" points="${pts([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])}"/>
+  <polygon fill="${c[2]}" points="${pts([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]])}"/>
+  <polygon fill="${c[0]}" points="${pts([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]])}"/></g>`;
+};
+const ell = (x, y, z, r) => { const [cx, cy] = P(x, y, z); return { cx, cy, rx: r * Math.SQRT2 * C * S, ry: r * Math.SQRT2 * .5 * S }; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// tablero: x de -8.6 a 4.6, y de -2.3 a 2
+const Y0 = -3.4, Y1 = 2;
+const AREAS = {
+ mkt:  { name: 'MARKETING',  x0: -8.6, x1: -4.7, txt: 'atrae a la gente con tu pantalla, tu voz y tu imán.' },
+ vta:  { name: 'VENTAS',     x0: -4.7, x1: .6,   txt: 'atiende, responde y cierra la venta.' },
+ prod: { name: 'PRODUCCIÓN', x0: .6,   x1: 4.6,  txt: 'prepara lo que vendés, bien y a tiempo.' }
+};
+const W = { fail: null, hot: null, t: 0, door: 0, people: [], seller: { on: true, bub: null }, boxes: [], pops: [] };
+const statusEl = document.getElementById('mtStatus');
+const say = (txt, kind = '') => { statusEl.className = 'status ' + kind; statusEl.innerHTML = `<i></i><span>${txt}</span>`; };
+
+const bubble = (sx, sy, b) => {
+ const w = b.t.length * 6.8 + 20, col = b.k === 'bad' ? '#ff6b5b' : b.k === 'ok' ? '#3ddc97' : '#b57bff';
+ return `<g class="bub"><rect x="${sx - w / 2}" y="${sy - 26}" width="${w}" height="24" rx="12" fill="#fff" stroke="${col}" stroke-width="2"/>
+  <path d="M${sx - 5} ${sy - 3} L${sx} ${sy + 4} L${sx + 5} ${sy - 3}z" fill="#fff"/>
+  <text x="${sx}" y="${sy - 9.5}" text-anchor="middle" fill="#1d1a26">${esc(b.t)}</text></g>`;
+};
+const person = p => {
+ const [sx, sy] = P(p.x, p.y, Z), sw = Math.sin(p.walk) * 4;
+ let g = `<g opacity="${p.op}"><ellipse cx="${sx}" cy="${sy}" rx="8.5" ry="4.2" fill="#000" opacity=".35"/>`;
+ g += `<line x1="${sx - 2.4}" y1="${sy - 11}" x2="${sx - 2.4 + sw}" y2="${sy - 1}" stroke="#2b2540" stroke-width="3.4" stroke-linecap="round"/>`;
+ g += `<line x1="${sx + 2.4}" y1="${sy - 11}" x2="${sx + 2.4 - sw}" y2="${sy - 1}" stroke="#2b2540" stroke-width="3.4" stroke-linecap="round"/>`;
+ g += `<rect x="${sx - 6.2}" y="${sy - 25}" width="12.4" height="16" rx="5" fill="${p.shirt}"/>`;
+ g += `<circle cx="${sx}" cy="${sy - 31}" r="5.8" fill="${p.skin || '#f3d7c2'}"/><path d="M${sx - 5.8} ${sy - 32} q5.8 -8.5 11.6 0 q-2 -3 -5.8 -3 q-3.8 0 -5.8 3z" fill="${p.hair || '#2b2540'}"/>`;
+ if (p.box) g += prism(p.x + .25, p.y + .25, .42, .42, Z + .42, .38, p.box === 'bad' ? PAL.boxBad : PAL.box);
+ if (p.bub) g += bubble(sx, sy - 41, p.bub);
+ return g + '</g>';
+};
+const faceText = (x, txt, col) => {                    // texto sobre el lateral izquierdo de la base
+ const [sx, sy] = P(x, Y1, .2);
+ return `<text class="face" transform="matrix(${C} .5 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)})" fill="${col}">${txt}</text>`;
+};
+
+const draw = () => {
+ const t = W.t, items = [];
+ let g = `<ellipse cx="-40" cy="-40" rx="250" ry="140" fill="url(#mtFloor)"/>`;
+ g += prism(-2, (Y0 + Y1) / 2, 13.2, Y1 - Y0, 0, Z, PAL.base);
+ // áreas sobre el tablero + nombre en su lateral izquierdo
+ for (const k in AREAS) {
+  const a = AREAS[k], col = W.fail === k ? '#ff6b5b' : W.hot === k ? '#c9a2ff' : '#9d5cf5';
+  g += `<polygon fill="${col}" opacity="${W.hot === k ? .28 : .14}" points="${pts([[a.x0 + .08, Y0 + .08, Z], [a.x1 - .08, Y0 + .08, Z], [a.x1 - .08, Y1 - .08, Z], [a.x0 + .08, Y1 - .08, Z]])}"/>`;
+  g += `<polygon fill="none" stroke="${col}" stroke-width="1.4" ${W.fail === k ? 'stroke-dasharray="5 5"' : ''} points="${pts([[a.x0 + .08, Y0 + .08, Z], [a.x1 - .08, Y0 + .08, Z], [a.x1 - .08, Y1 - .08, Z], [a.x0 + .08, Y1 - .08, Z]])}"/>`;
+  g += `<polygon fill="${col}" points="${pts([[a.x0 + .08, Y1, Z - .02], [a.x1 - .08, Y1, Z - .02], [a.x1 - .08, Y1, Z - .09], [a.x0 + .08, Y1, Z - .09]])}"/>`;
+  g += faceText(a.x0 + .35, a.name, col);
+ }
+ // camino
+ g += `<polyline fill="none" stroke="#ffffff1f" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" points="${pts([[-8.4, .5, Z], [-.4, .5, Z]])}"/>`;
+
+ // MARKETING: pantalla, micrófono e imán colgando
+ const on = W.fail !== 'mkt';
+ let m = prism(-7.2, -2.9, .14, .14, Z, 1.1, PAL.steel) + prism(-5.8, -2.9, .14, .14, Z, 1.1, PAL.steel);
+ m += prism(-6.5, -2.9, 2.4, .16, Z + 1, 1.45, on ? PAL.vio : PAL.grey);
+ const sf = (x, z) => P(x + .2, -2.82, Z + z).join(',');
+ if (on) {
+  m += `<polygon fill="#16141d" points="${sf(-7.7, 2.25)} ${sf(-5.7, 2.25)} ${sf(-5.7, 1.1)} ${sf(-7.7, 1.1)}"/>`;
+  const b = k => .35 + .3 * (.5 + .5 * Math.sin(t / 500 + k));
+  [[-7.4, .25], [-7.05, b(1)], [-6.7, b(2)], [-6.35, b(3)]].forEach(([x, h]) => m += `<polygon fill="#b57bff" points="${sf(x, 1.2)} ${sf(x + .22, 1.2)} ${sf(x + .22, 1.2 + h + .3)} ${sf(x, 1.2 + h + .3)}"/>`);
+  const [px, py] = P(-5.65, -2.82, Z + 1.7);
+  m += `<path transform="matrix(${C} .5 0 1 ${px} ${py})" d="M-5 -7 L6 0 L-5 7z" fill="#3ddc97"/>`;
+ } else m += `<polygon fill="#0e0d12" points="${sf(-7.7, 2.25)} ${sf(-5.7, 2.25)} ${sf(-5.7, 1.1)} ${sf(-7.7, 1.1)}"/>`;
+ items.push([-9.8, m]);
+ // micrófono
+ let mic = prism(-5.8, 1.6, .4, .4, Z, .06, PAL.steel) + prism(-5.8, 1.6, .07, .07, Z, 1.15, PAL.steel);
+ { const [mx, my] = P(-5.8, 1.6, Z + 1.3);
+   mic += `<rect x="${mx - 4.5}" y="${my - 8}" width="9" height="14" rx="4.5" fill="${on ? '#e8e6ef' : '#6d6680'}"/><line x1="${mx - 4.5}" y1="${my - 1}" x2="${mx + 4.5}" y2="${my - 1}" stroke="#8f89a3"/>`;
+   if (on) for (let k = 0; k < 3; k++) { const u = ((t / 1400) + k / 3) % 1, r = 8 + u * 16;
+    mic += `<path d="M${mx + r * .55} ${my - r * .8} a${r} ${r} 0 0 1 0 ${r * 1.6}" fill="none" stroke="#c9a2ff" stroke-width="2" opacity="${1 - u}"/>`; } }
+ items.push([-4.2, mic]);
+ // imán colgando de un poste
+ let mg = prism(-8.2, -3, .2, .2, Z, 2.9, PAL.steel) + prism(-8.2, -1.25, .14, 3.4, Z + 2.8, .14, PAL.steel);
+ { const sway = on ? Math.sin(t / 700) * 3 : 0, [ax, ay] = P(-8.2, .35, Z + 2.8), mx = ax + sway, my = ay + 26;
+   mg += `<line x1="${ax}" y1="${ay}" x2="${mx}" y2="${my - 12}" stroke="#b9b4c8" stroke-width="1.5"/>`;
+   const red = on ? '#ff5a6e' : '#6d6680';
+   mg += `<path d="M${mx - 10} ${my - 12} v10 a10 10 0 0 0 20 0 v-10 h-6 v10 a4 4 0 0 1 -8 0 v-10z" fill="${red}"/>`;
+   mg += `<rect x="${mx - 10}" y="${my - 12}" width="6" height="5" fill="#e8e6ef"/><rect x="${mx + 4}" y="${my - 12}" width="6" height="5" fill="#e8e6ef"/>`;
+   if (on) for (let k = 0; k < 3; k++) { const u = ((t / 1600) + k / 3) % 1;
+    mg += `<path d="M${mx - 14 - u * 18} ${my + 6 + u * 8} q${14 + u * 18} ${14 + u * 10} ${28 + u * 36} 0" fill="none" stroke="#ff8a9a" stroke-width="1.8" stroke-dasharray="3 4" opacity="${1 - u}"/>`; } }
+ items.push([-11.2, mg]);
+
+ // PUERTA entre marketing y ventas (x = -4.7)
+ const dx = -4.7;
+ items.push([dx - 2.5, prism(dx, -1.9, .2, 2.9, Z, .3, PAL.white)]);           // pared izquierda
+ items.push([dx - .45, prism(dx, -.35, .22, .22, Z, 2.2, PAL.white)]);
+ const dw = 1.55 * (1 - W.door);
+ if (dw > .05) items.push([dx + .2, prism(dx, -.25 + dw / 2, .1, dw, Z, 2.1, PAL.vio, .95)]);
+ items.push([dx + 1.5, prism(dx, 1.4, .22, .22, Z, 2.2, PAL.white) + prism(dx, .55, .22, 1.95, Z + 2.2, .28, PAL.white)]);
+ items.push([dx + 1.9, prism(dx, 1.75, .2, .45, Z, .3, PAL.white)]);         // pared derecha
+ { const [sx, sy] = P(dx, .55, Z + 2.85); items.push([dx + 1.95, `<text x="${sx}" y="${sy - 4}" text-anchor="middle" style="font:600 10.5px Poppins;fill:#d9b8ff">Tu negocio</text>`]); }
+
+ // VENTAS: mostrador + vendedor
+ const vOn = W.fail !== 'vta';
+ if (W.seller.on) items.push([-2.6 - 2, person({ x: -2.6, y: -2, op: 1, walk: 0, shirt: '#3ddc97', bub: W.seller.bub })]);
+ else { const [sx, sy] = P(-2.6, -2, Z + 1.7); items.push([-4.5, bubble(sx, sy, { t: 'Cerrado', k: 'bad' })]); }
+ let v = prism(-2.1, -1.1, 2.8, .75, Z, .9, vOn ? PAL.vio : PAL.bad) + prism(-2.1, -1.1, 2.9, .85, Z + .9, .1, PAL.white);
+ v += prism(-3, -1.15, .45, .35, Z + 1, .3, PAL.grey);
+ items.push([-3.1, v]);
+
+ // PRODUCCIÓN: fábrica + cinta que entra a ventas
+ const pOn = W.fail !== 'prod', pc = pOn ? PAL.vio : PAL.bad;
+ let f = prism(3, -2.3, 2.2, 1.9, Z, 1.15, PAL.white) + prism(2.45, -2.3, 1.1, 1.9, Z + 1.15, .42, PAL.white) + prism(3.55, -2.3, 1.1, 1.9, Z + 1.15, .42, PAL.white);
+ f += prism(1.6, -3, .45, .45, Z, 2.4, pc);
+ for (let k = 0; k < 3; k++) { const u = ((t / (pOn ? 2600 : 6000)) + k / 3) % 1, [sx, sy] = P(1.6, -3, Z + 2.5 + u * 1.4);
+  f += `<circle cx="${sx + u * 9}" cy="${sy}" r="${3.5 + u * 6}" fill="${pOn ? '#d9d2e8' : '#555'}" opacity="${(1 - u) * .55}"/>`; }
+ items.push([.4, f]);
+ let belt = prism(.2, -1.1, 3, .55, Z, .32, pOn ? PAL.wood : PAL.bad);
+ for (let k = 0; k < 7; k++) { const xx = 1.6 - ((k / 7 + (t / (pOn ? 2600 : 9000))) % 1) * 2.9;
+  belt += `<polyline stroke="#ffffff33" stroke-width="1.2" points="${pts([[xx, -1.35, Z + .33], [xx, -.85, Z + .33]])}"/>`; }
+ items.push([-.95, belt]);
+ W.boxes.forEach(b => items.push([b.x + b.y + .4, prism(b.x, b.y, .42, .42, b.z, .38, b.bad ? PAL.boxBad : PAL.box)]));
+
+ // CLIENTES
+ W.people.forEach(p => { if (p.op > 0) items.push([p.x + p.y + .45, person(p)]); });
+
+ items.sort((a, b) => a[0] - b[0]);
+ g += items.map(i => i[1]).join('');
+ W.pops = W.pops.filter(p => t - p.t0 < 2400);
+ W.pops.forEach(p => { const u = (t - p.t0) / 2400, [sx, sy] = P(p.x, p.y, Z + 2 + u * 1.2);
+  g += `<text class="pop" x="${sx}" y="${sy}" text-anchor="middle" fill="${p.k === 'ok' ? '#3ddc97' : '#ff6b5b'}" opacity="${1 - u * u}">${esc(p.t)}</text>`; });
+ scene.innerHTML = g;
+};
+const scene = document.getElementById('mtScene');
+
+// ---- motor ----
+let last = performance.now();
+const tweens = [];
+const frame = now => {
+ const dt = Math.min(50, now - last); last = now; W.t += dt;
+ for (let i = tweens.length - 1; i >= 0; i--) { const tw = tweens[i]; tw.e += dt; const u = Math.min(1, tw.e / tw.d); tw.f(u); if (u >= 1) { tweens.splice(i, 1); tw.r(); } }
+ draw(); requestAnimationFrame(frame);
+};
+const tween = (d, f) => new Promise(r => tweens.push({ d: Math.max(1, d), e: 0, f, r }));
+const wait = ms => tween(ms, () => {});
+const ease = u => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+const walk = (p, x, y) => { const x0 = p.x, y0 = p.y, d = Math.hypot(x - x0, y - y0), w0 = p.walk;
+ return tween(d / 2.4 * 1000, u => { p.x = x0 + (x - x0) * u; p.y = y0 + (y - y0) * u; p.walk = w0 + u * d * 4.2; }); };
+const fade = (p, to, ms = 400) => { const a = p.op; return tween(ms, u => p.op = a + (to - a) * u); };
+const doorTo = to => { const a = W.door; return tween(450, u => W.door = a + (to - a) * ease(u)); };
+const bub = async (who, t, k = '', ms = 1300) => { who.bub = { t, k }; await wait(ms); if (who.bub && who.bub.t === t) who.bub = null; };
+const pop = (t, k, x, y) => W.pops.push({ t, k, x, y, t0: W.t });
+const mk = (shirt, hair, skin) => { const p = { x: -8.3, y: 2, op: 0, walk: 0, box: false, bub: null, shirt, hair, skin }; W.people.push(p); return p; };
+// la caja viaja por la cinta y salta a las manos del cliente
+const sendBox = async (p, slow, bad) => {
+ const b = { x: 1.6, y: -1.1, z: Z + .32, bad }; W.boxes.push(b);
+ await tween(slow ? 4200 : 1500, u => b.x = 1.6 - u * 2.2);
+ const x0 = b.x, y0 = b.y, z0 = b.z;
+ await tween(450, u => { b.x = x0 + (p.x + .25 - x0) * u; b.y = y0 + (p.y + .25 - y0) * u; b.z = z0 + Math.sin(u * Math.PI) * .8 + (Z + .42 - z0) * u; });
+ W.boxes.splice(W.boxes.indexOf(b), 1); p.box = bad ? 'bad' : true;
+};
+// entra al local hasta su lugar del mostrador
+const goIn = async (p, spotX, laneY) => { await walk(p, -7.2, laneY); await walk(p, -5.4, laneY); await walk(p, spotX, laneY); };
+const goOut = async p => { await walk(p, -5.4, p.y); await walk(p, -8.3, 2); await fade(p, 0); };
+
+// ---- casos ----
+let run = 0;
+const play = async kind => {
+ const id = ++run, alive = () => id === run;
+ tweens.length = 0;
+ Object.assign(W, { fail: kind === 'ok' ? null : kind, door: 0, people: [], boxes: [], seller: { on: kind !== 'vta', bub: null } });
+ document.querySelectorAll('#mtChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === kind));
+ const A = mk('#b57bff'), B = mk('#ffb86b', '#6b3b1f', '#e9b99a');
+ B.y = 2; B.x = -8.6;
+
+ if (kind === 'mkt') {
+  say('<b>Marketing apagado:</b> pantalla sin contenido, micrófono mudo, imán sin fuerza.', 'bad');
+  fade(A, 1); await walk(A, -8.3, .9); if (!alive()) return;
+  await bub(A, 'Ni sé que existen', 'bad', 1100); if (!alive()) return;
+  walk(A, -8.3, -2).then(() => fade(A, 0)); pop('Pasó de largo', 'bad', -8.3, -1.6);
+  await wait(900); if (!alive()) return;
+  fade(B, 1); await walk(B, -8.1, .6); if (!alive()) return;
+  say('<b>Falla marketing:</b> llega una sola persona en vez de dos.', 'bad');
+  doorTo(1); await goIn(B, -2.6, .6); doorTo(0); if (!alive()) return;
+  bub(W.seller, '¡Hola! ¿Qué buscás?', 'ok', 1200);
+  await bub(B, 'Quiero comprar', '', 1200); if (!alive()) return;
+  await sendBox(B, false, false); if (!alive()) return;
+  doorTo(1); await goOut(B); doorTo(0); pop('Solo 1 venta', 'bad', -6.5, .5); await wait(1800); return alive();
+ }
+
+ say('Marketing atrae: pantalla, micrófono e imán traen a dos personas.');
+ fade(A, 1); fade(B, 1);
+ walk(B, -8.1, 1.2); await walk(A, -8.1, .4); if (!alive()) return;
+ bub(B, '¡Me interesa!', 'ok', 1000); await bub(A, '¡Vamos!', 'ok', 1000); if (!alive()) return;
+ doorTo(1);
+ const ga = goIn(A, -3, .3); await wait(450); const gb = goIn(B, -1.7, .9);
+ await Promise.all([ga, gb]); doorTo(0); if (!alive()) return;
+
+ if (kind === 'vta') {
+  say('Llegan a ventas… pero no hay quién los atienda.', 'bad');
+  bub(B, 'Nadie me atiende…', 'bad', 1500); await bub(A, '¿Hola?', 'bad', 1500); if (!alive()) return;
+  say('<b>Falla ventas:</b> se van sin comprar.', 'bad');
+  doorTo(1); const oa = goOut(A); await wait(400); await goOut(B); await oa; doorTo(0);
+  pop('0 ventas', 'bad', -6.5, .5); await wait(1800); return alive();
+ }
+
+ say('Ventas los atiende y producción prepara los pedidos.');
+ bub(W.seller, '¡Ya se los traigo!', 'ok', 1300);
+ bub(B, 'Quiero comprar', '', 1200); await bub(A, 'Yo también', '', 1200); if (!alive()) return;
+ const slow = kind === 'prod';
+ if (slow) say('<b>Producción con problemas:</b> los pedidos tardan y llegan mal.', 'bad');
+ await sendBox(A, slow, slow); if (!alive()) return;
+ await sendBox(B, slow, slow); if (!alive()) return;
+
+ if (slow) {
+  bub(A, 'Llegó roto… no vuelvo', 'bad', 1700); await bub(B, 'No lo recomiendo', 'bad', 1700); if (!alive()) return;
+  say('<b>Falla producción:</b> compran una vez, pero no vuelven ni te recomiendan.', 'bad');
+  doorTo(1); const oa = goOut(A); await wait(400); await goOut(B); await oa; doorTo(0);
+  pop('Sin recomendaciones', 'bad', -6.5, .5); await wait(1800); return alive();
+ }
+
+ bub(A, '¡Gracias!', 'ok', 1000); await bub(B, '¡Excelente!', 'ok', 1000); if (!alive()) return;
+ doorTo(1); const oa = goOut(A); await wait(400);
+ B.bub = { t: 'Se lo voy a recomendar', k: 'ok' };
+ await goOut(B); await oa; B.bub = null; doorTo(0); pop('+2 ventas', 'ok', -6.5, .5);
+ if (!alive()) return;
+ // llega alguien recomendado
+ say('<b>Todo funciona:</b> compran, quedan contentos y te recomiendan.', 'ok');
+ const R = mk('#7fd4ff', '#2b2540', '#d9a989'); await fade(R, 1);
+ await walk(R, -8.1, .6); if (!alive()) return;
+ await bub(R, 'Me lo recomendaron', 'ok', 1300); if (!alive()) return;
+ doorTo(1); await walk(R, -5.4, .6); pop('+1 por recomendación', 'ok', -4.6, .6); await walk(R, -3, .5); doorTo(0); if (!alive()) return;
+ await wait(1600); return alive();
+};
+
+const cycle = ['ok', 'mkt', 'ok', 'vta', 'ok', 'prod']; let ci = 0;
+const loopCases = async () => { while (true) { const ok = await play(cycle[ci % cycle.length]); if (!ok) return; ci++; } };
+document.getElementById('mtChips').addEventListener('click', async e => {
+ const b = e.target.closest('button'); if (!b) return;
+ const ok = await play(b.dataset.c);
+ if (ok) { ci = 1; loopCases(); }
+});
+
+// mouse / toque sobre las áreas
+const svgEl = document.getElementById('mtIso');
+const pick = e => { const pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+ const q = pt.matrixTransform(scene.getScreenCTM().inverse()), a = q.x / (C * S), s = (q.y + Z * S) / (.5 * S), x = (a + s) / 2, y = (s - a) / 2;
+ if (y < Y0 || y > Y1) return null;
+ for (const k in AREAS) if (x >= AREAS[k].x0 && x < AREAS[k].x1) return k; return null; };
+svgEl.addEventListener('mousemove', e => { W.hot = pick(e); svgEl.style.cursor = W.hot ? 'help' : ''; });
+svgEl.addEventListener('mouseleave', () => W.hot = null);
+svgEl.addEventListener('click', e => { const k = pick(e); W.hot = k; if (k) say(`<b>${AREAS[k].name[0] + AREAS[k].name.slice(1).toLowerCase()}:</b> ${AREAS[k].txt}`); });
+const box = document.querySelector('.sysbox');
+if (!reduce && matchMedia('(hover:hover)').matches) {
+ box.addEventListener('mousemove', e => { const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  scene.style.transform = `translate(${-x * 12}px,${-y * 8}px)`; });
+ box.addEventListener('mouseleave', () => scene.style.transform = '');
+}
+
+if (reduce) {
+ const A = mk('#b57bff'); Object.assign(A, { x: -3, y: .3, op: 1, box: true, bub: { t: '¡Gracias!', k: 'ok' } });
+ const B = mk('#ffb86b', '#6b3b1f', '#e9b99a'); Object.assign(B, { x: -1.7, y: .9, op: 1, box: true });
+ draw(); say('<b>Todo funciona:</b> marketing atrae, ventas vende y producción cumple.', 'ok');
+} else {
+ requestAnimationFrame(frame);
+ new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); loopCases(); } }), { threshold: .3 }).observe(box);
+}
+
+const steps = document.getElementById('mtSteps');
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { steps.classList.add('in'); o.disconnect(); } }), { threshold: .3 }).observe(steps);
 }
 </script>
 <script>
