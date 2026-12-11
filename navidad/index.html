@@ -545,14 +545,25 @@ function card(W, H) {
   c.font = `600 ${tall ? 80 : 56}px ${F}`; c.fillStyle = '#9a9a9a'; c.fillText('/10', bx + sw + 8, by);
   c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `700 ${tall ? 56 : 40}px ${F}`; y = by + (tall ? 110 : 70); y += wrap(c, RES.verdict, W / 2, y, W - 160, tall ? 68 : 50);
   if (tall) {
-    y += 70; const bw = W - 280, bx0 = 140;
-    Object.entries(RES.area).forEach(([k, v]) => {
-      c.textAlign = 'left'; c.font = `400 36px ${F}`; c.fillStyle = '#d6d6d6'; c.fillText(k, bx0, y);
-      c.textAlign = 'right'; c.fillText(v + '/10', bx0 + bw, y);
-      c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect(bx0, y + 22, bw, 16, 8); c.fill();
-      c.fillStyle = v >= 7 ? '#3fbf7f' : v >= 4 ? '#f2b544' : '#ff4b60'; c.beginPath(); c.roundRect(bx0, y + 22, Math.max(16, bw * v / 10), 16, 8); c.fill();
-      y += 100;
-    });
+    const t = RES.total;
+    const joke = t >= 10 ? 'Votamos por unanimidad: tu negocio va primero en el trineo. ¡Hasta Rodolfo te sigue en Instagram!'
+      : t >= 8 ? 'Ya pedimos turno en tu negocio. Este año los regalos salen de acá, palabra de duende.'
+      : t >= 6 ? 'Casi casi… ya tenemos el moño puesto, solo falta terminar de envolver el regalo.'
+      : t >= 5 ? 'Te encontramos, ¡eh! Pero tuvimos que preguntar dos veces y Rodolfo se quedó sin GPS.'
+      : t >= 3 ? 'Salimos a buscarte y terminamos dando vueltas con el trineo. ¡Dejanos una pista!'
+      : 'Este año nos perdimos en el camino… pero la próxima Navidad tu negocio es nuestra primera parada.';
+    y += 60;
+    const ex = 90, epx = 9, bx1 = ex + 12 * epx + 30, bw2 = W - bx1 - 90;
+    c.font = `500 40px ${F}`; c.textAlign = 'left';
+    const words = joke.split(' '); let line = '', lines = [];
+    for (const w of words) { const tt = line ? line + ' ' + w : w; if (c.measureText(tt).width > bw2 - 70 && line) { lines.push(line); line = w; } else line = tt; }
+    lines.push(line);
+    const bh = 110 + lines.length * 54;
+    c.fillStyle = 'rgba(47,174,99,.16)'; c.strokeStyle = 'rgba(76,211,138,.7)'; c.lineWidth = 3;
+    c.beginPath(); c.roundRect(bx1, y, bw2, bh, [36, 36, 36, 8]); c.fill(); c.stroke();
+    drawSprite(c, ELF, ex, y + bh - 16 * epx, epx);
+    c.fillStyle = '#4cd38a'; c.font = `700 32px ${F}`; c.fillText('Los duendes dicen:', bx1 + 36, y + 62);
+    c.fillStyle = '#fff'; c.font = `500 40px ${F}`; lines.forEach((l, i) => c.fillText(l, bx1 + 36, y + 120 + i * 54));
     c.textAlign = 'center';
   }
   c.font = `400 ${tall ? 38 : 28}px ${F}`; c.fillStyle = '#d0d0d0'; wrap(c, '¿Tu negocio está más preparado? Hacé el test y comparemos.', W / 2, H - (tall ? 230 : 110), W - 200, tall ? 50 : 38);
