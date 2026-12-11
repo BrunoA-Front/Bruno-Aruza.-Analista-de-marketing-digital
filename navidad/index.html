@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTEDHLNQV5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTEDHLNQV5');
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zni5vek9ne");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>¿Papá Noel va a elegir tu negocio? | Calculadora navideña de Bruno Marketing Lab</title>
+<meta name="description" content="Test navideño gratis para negocios: respondé 9 preguntas en un chat con Papá Noel y descubrí del 1 al 10 tus chances de vender esta Navidad y qué área mejorar: marketing, ventas, IA o producción.">
+<meta name="author" content="Bruno Aruza">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/">
+<meta property="og:title" content="¿Papá Noel va a elegir tu negocio esta Navidad?">
+<meta property="og:description" content="Respondé 9 preguntas en un chat con Papá Noel y descubrí del 1 al 10 qué tan preparado está tu negocio para vender. Después desafiá a un amigo.">
+<meta property="og:image" content="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/og.png">
+<meta property="og:url" content="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{background:#000}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, festivo pero útil para negocios
+   IDEA un chat con Papá Noel que arma su lista de negocios
+   PICTURE Papá Noel y un duende en pixel art, animados, que hacen las preguntas
+   COLOUR negro, blanco, rojo #e0263c, verde #3fbf7f, dorado #f2b544
+   TYPE Sora en todo, pesos 800 y 400
+   LAYOUT una columna de celular centrada; en compu la misma columna con aurora de fondo */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#bdbdbd;--dim:#8f8f8f;--red:#e0263c;--red2:#ff4b60;--green:#3fbf7f;--gold:#f2b544;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+.b1{width:420px;height:420px;background:var(--red);opacity:.45;top:-120px;left:calc(50% - 320px)}
+.b2{width:320px;height:320px;background:#1f7a4d;opacity:.3;bottom:-60px;left:calc(50% + 40px)}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes dot{50%{opacity:1}}
+@keyframes yay{0%,100%{transform:none}30%{transform:translateY(-22px) rotate(180deg)}60%{transform:translateY(-22px) rotate(360deg)}}
+@keyframes oops{0%,100%{transform:none}8%,24%{transform:translateX(-5px)}16%,32%{transform:translateX(5px)}50%,85%{transform:translateY(10px) rotate(90deg)}}
+@keyframes hmm{0%,100%{transform:none}25%{transform:rotate(-16deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-8deg)}}
+.fx-yay{animation:yay 1s ease-in-out 2}
+.fx-oops{animation:oops 1.8s ease-in-out}
+.fx-hmm{animation:hmm 1.4s ease-in-out 2}
+.elfrow{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:90%}
+.scene{position:relative;z-index:1;width:70px;height:80px;flex-shrink:0}
+.scene>.sprite{position:absolute;left:0;bottom:2px}
+.pr{position:absolute;display:block;line-height:1;font-weight:800;font-size:18px}
+@keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-36px) scale(1.1)}}
+@keyframes orbit{from{transform:rotate(0) translateX(24px) rotate(0)}to{transform:rotate(360deg) translateX(24px) rotate(-360deg)}}
+@keyframes look{0%,100%{transform:scaleX(1)}25%,50%{transform:scaleX(-1)}}
+@keyframes popIn{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+@keyframes flip{50%{transform:rotateY(180deg)}}
+@keyframes walk{0%,100%{transform:none}35%,65%{transform:translateX(60px) scaleX(-1);opacity:0}}
+@keyframes run{50%{transform:translateY(-5px)}}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}60%{transform:none;opacity:1}80%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes tumble{0%{transform:translateY(-30px);opacity:0}30%{transform:none;opacity:1}100%{transform:translate(24px,46px) rotate(140deg);opacity:0}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes sleep{50%{transform:rotate(-14deg) translateY(3px)}}
+@keyframes flash{0%,100%{filter:none}50%{filter:drop-shadow(0 0 10px #fff) brightness(2)}}
+.elfmsg{border-radius:18px 18px 18px 4px;background:rgba(47,174,99,.14);border:1px solid rgba(63,191,127,.55);max-width:none}
+.elfmsg small{display:block;font-size:12px;color:var(--green);font-weight:600;margin-bottom:2px}
+.app{position:relative;z-index:1;max-width:500px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.screen{flex:1;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top,0px) + 24px) calc(env(safe-area-inset-bottom,0px) + 20px)}
+.g{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{font-size:13px;color:var(--soft);text-align:center}
+.sprite{display:grid;image-rendering:pixelated}
+.sprite i{display:block}
+.sprite .e{animation:blink 4s infinite}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.hop{animation:hop .9s ease-in-out infinite}
+.cta{width:100%;min-height:56px;border:0;border-radius:18px;background:var(--red);font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 10px 40px rgba(224,38,60,.4);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff}
+.cta:hover{background:var(--red2)}
+.cta:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cta:disabled{opacity:.4;cursor:default;box-shadow:none}
+#intro{align-items:center;text-align:center;gap:18px}
+#intro h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+#intro p{margin:0;color:var(--soft);max-width:34ch}
+.shadow{width:130px;height:12px;border-radius:50%;background:rgba(224,38,60,.4);filter:blur(5px);margin-top:-10px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border-radius:20px;color:var(--soft)}
+#chat{padding-bottom:0}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-end;gap:12px;margin:calc(-24px - env(safe-area-inset-top,0px)) -16px 0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 14px;background:linear-gradient(#000 75%,rgba(0,0,0,0))}
+.who{flex:1}
+.who b{display:block;font-size:15px}
+.who small{color:var(--green);font-size:13px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--red);transition:width .5s}
+#elf{transition:opacity .3s,transform .3s}
+#elf.off{opacity:0;transform:translateY(16px) scale(.6)}
+#log{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 0}
+.msg{max-width:84%;padding:12px 15px;font-size:15px;line-height:1.45;animation:pop .35s ease-out both}
+.santa{align-self:flex-start;border-radius:18px 18px 18px 4px}
+.me{align-self:flex-end;border-radius:18px 18px 4px 18px;background:rgba(224,38,60,.2);border:1px solid rgba(255,75,96,.55)}
+.typing{display:flex;gap:5px;padding:15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--green);opacity:.25;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+#dock{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(transparent,#000 24px);display:flex;flex-direction:column;gap:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:52px;border-radius:16px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;text-align:left;cursor:pointer;animation:pop .3s ease-out both}
+.opt svg{flex-shrink:0}
+.opt:hover{border-color:rgba(255,255,255,.3)}
+.opt[aria-pressed=true]{border-color:var(--red2);background:rgba(224,38,60,.18)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-height:52px;border-radius:16px;padding:0 16px;font-size:16px;outline:none}
+.ask input:focus{border-color:var(--red2)}
+.send{width:52px;min-height:52px;border:0;border-radius:16px;background:var(--red);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#result{gap:16px}
+.hero{display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.gauge{position:relative;width:min(260px,100%);margin:0 auto}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge path+path{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
+.num{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.num b{font-size:64px;line-height:1;font-weight:800}
+.num span{font-size:20px;color:var(--dim)}
+#result h2{margin:0;text-align:center;font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.card{border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-direction:column;gap:5px}
+.row div:first-child{display:flex;justify-content:space-between;font-size:14px;color:#d6d6d6}
+.fix h3{margin:0;font-size:15px;color:#ff8a98}
+.fix p{margin:0;font-size:15px;color:#e2e2e2}
+.small{font-size:13px;color:var(--dim);text-align:center;margin:0}
+.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:18px;min-height:150px;padding-top:20px}
+.conf{position:absolute;top:0;width:6px;height:11px;border-radius:1px;animation:confetti linear infinite}
+@keyframes confetti{from{transform:translateY(-10px) rotate(0)}to{transform:translateY(180px) rotate(540deg);opacity:0}}
+@keyframes pump{0%,100%{transform:none}30%{transform:translateY(-12px) scaleY(1.06)}55%{transform:scaleY(.9)}}
+@keyframes peek{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(-6deg)}}
+.pump{animation:pump .8s ease-in-out infinite;transform-origin:50% 100%}
+.peek{animation:peek 1.6s ease-in-out infinite}
+.sign{background:#7a4a22;border:3px solid #4a2a10;color:#fff;font-weight:800;font-size:13px;line-height:1.25;padding:8px 10px;max-width:130px;text-align:center;transform:rotate(-5deg);box-shadow:4px 4px 0 #2a1608;align-self:center}
+.say{align-self:stretch;text-align:center;max-width:none}
+.sec h3{margin:0;font-size:17px}
+.sec p{margin:0;font-size:14px;color:var(--soft)}
+.share{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.share img{width:110px;border-radius:12px;border:1px solid var(--edge);display:block}
+.btns{display:flex;flex-direction:column;gap:8px}
+.btn2{min-height:48px;border-radius:14px;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;padding:0 12px;text-align:center}
+.btn2:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.green{background:#1f8f55;border:0}
+.green:hover{background:#26a663}
+.duel{display:flex;gap:14px;align-items:center}
+.duel>.peek{flex-shrink:0}
+.note{font-size:13px;color:var(--green);min-height:18px;margin:0;text-align:center}
+.reto{border-radius:16px;padding:12px 14px;font-size:15px;max-width:34ch;border-color:rgba(255,75,96,.6)}
+.ghost{background:none;border:1px solid var(--edge);border-radius:16px;min-height:48px;cursor:pointer;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div id="snow"></div></div>
+
+<main class="app">
+  <section class="screen" id="intro">
+    <div class="brand">Bruno Marketing Lab</div>
+    <div style="flex:1;min-height:16px"></div>
+    <div class="bob" id="bigSanta" role="img" aria-label="Papá Noel en pixel art"></div>
+    <div class="shadow"></div>
+    <div class="reto g" id="reto" hidden></div>
+    <h1>¿Papá Noel va a elegir tu negocio esta Navidad?</h1>
+    <p>Contestale unas preguntas y descubrí del 1 al 10 tus chances de vender como nunca, y qué tenés que mejorar.</p>
+    <div class="chips"><span class="chip g">9 preguntas</span><span class="chip g">2 minutos</span><span class="chip g">Resultado al instante</span></div>
+    <div style="flex:1;min-height:16px"></div>
+    <button class="cta" id="start">Hablar con Papá Noel</button>
+  </section>
+
+  <section class="screen" id="chat" hidden>
+    <div class="top">
+      <div class="bob" id="headSanta" role="img" aria-label="Papá Noel"></div>
+      <div class="hop" id="elfWrap"><div id="elf" class="off" role="img" aria-label="Duende"></div></div>
+      <div class="who"><b>Papá Noel</b><small id="status">en línea</small><div class="bar" style="margin-top:8px"><i id="prog" style="width:0"></i></div></div>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div id="dock"></div>
+  </section>
+
+  <section class="screen" id="result" hidden>
+    <div class="brand">Tu resultado, según Papá Noel</div>
+    <div class="stage" id="stage"></div>
+    <div class="gauge">
+      <svg viewBox="0 0 240 132" aria-hidden="true"><path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round" pathLength="100"/><path id="arc" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#ff4b60" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+      <div class="num"><b id="score">0</b><span>/10</span></div>
+    </div>
+    <h2 id="verdict"></h2>
+    <div class="msg elfmsg say" id="elfSay"></div>
+    <div class="card g fix"><h3 id="fixTitle"></h3><p id="fixText"></p></div>
+    <div class="card g" id="bars"></div>
+    <a class="cta" id="wa" href="#">Mejorar mis chances con Bruno</a>
+    <p class="small">WhatsApp de Bruno: +54 9 3585 32-8363</p>
+    <div class="card g sec">
+      <h3>Compartí tu resultado</h3>
+      <div class="share">
+        <img id="preview" alt="Vista previa de la imagen para compartir">
+        <div class="btns">
+          <button class="btn2 g" id="shStory">Para tu historia</button>
+          <button class="btn2 g" id="shSquare">Imagen PNG cuadrada</button>
+        </div>
+      </div>
+      <p class="note" id="shNote" aria-live="polite"></p>
+    </div>
+    <div class="card g sec">
+      <div class="duel"><div class="peek" id="duelElf" role="img" aria-label="Duende desafiante"></div><div><h3>¿Quién está más preparado?</h3><p id="duelText">Mandale el link a un amigo o a un negocio amigo y fijate quién saca más puntos esta Navidad.</p></div></div>
+      <a class="btn2 green" id="duelWa" href="#">Desafiar por WhatsApp</a>
+      <button class="btn2 g" id="duelCopy">Copiar link del desafío</button>
+      <p class="note" id="duelNote" aria-live="polite"></p>
+    </div>
+    <button class="ghost" id="again">Volver a empezar</button>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const track = (n, p) => { try { if (typeof gtag === 'function') gtag('event', n, p || {}); if (typeof clarity === 'function') clarity('event', n); } catch {} };
+
+const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, fast ? 60 : ms));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PAL = {R:'#e0263c',W:'#f4f4f4',S:'#f6c6a0',K:'#151515',P:'#ff8a98',Y:'#f2b544',G:'#2fae63',H:'#1d7a43',E:'#151515'};
+const SANTA = ['.........WW.....','......RRRWW.....','.....RRRRR......','....RRRRRRR.....','...WWWWWWWWW....','...SSSSSSSSS....','...SESSSSSES....','...SPSSSSSPS....','..WWWSSSSSWWW...','..WWWWWSWWWWW...','..WWWWWWWWWWW...','...WWWWWWWWW....','..RRRWWWWWRRR...','.RRRRRWWWRRRRR..','.SRRRRRRRRRRRS..','.SKKKKKYKKKKKS..','..RRRRRRRRRRR...','..KKK.....KKK...'];
+const ELF = ['.....GG.....','....GGGY....','...GGGGG....','..GGGGGGG...','.RRRRRRRRR..','SSSSSSSSSSS.','.SESSSSSES..','.SPSSSSSPS..','..SSKKKSS...','...SSSSS....','..RHHHHHR...','.SHHHHHHHS..','.SHHYYYHHS..','..HHHHHHH...','..HH...HH...','.RRR...RRR..'];
+const sprite = (map, px, extra = '') => `<div class="sprite" style="grid-template-columns:repeat(${map[0].length},${px}px);${extra}">` +
+  map.join('').split('').map(c => `<i${c==='E'?' class="e"':''} style="width:${px}px;height:${px}px;background:${PAL[c]||'transparent'}"></i>`).join('') + '</div>';
+$('bigSanta').innerHTML = sprite(SANTA, 10);
+$('headSanta').innerHTML = sprite(SANTA, 4);
+$('elf').innerHTML = sprite(ELF, 4);
+$('duelElf').innerHTML = sprite(ELF, 4);
+const qs = new URLSearchParams(location.search);
+const RETO = qs.get('reto') && qs.get('de') ? {s: Math.max(1, Math.min(10, parseInt(qs.get('reto'), 10) || 1)), n: qs.get('de').slice(0, 40)} : null;
+if (RETO) { const r = $('reto'); r.hidden = false; r.append(Object.assign(document.createElement('b'), {textContent: RETO.n}), ` sacó ${RETO.s}/10 y te desafía. ¿Tu negocio está más preparado?`); }
+
+$('snow').innerHTML = Array.from({length:28}, (_, i) => {
+  const s = i % 3 + 2;
+  return `<i class="flake" style="left:${(i*37)%100}%;width:${s}px;height:${s}px;opacity:${.2+(i%4)*.12};animation-duration:${9+(i%6)*2}s;animation-delay:${-i*1.7}s"></i>`;
+}).join('');
+
+const IC = {
+  gift:'M3 8h18v4H3zM12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5',
+  star:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z', bag:'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2',
+  cam:'M4 7h16v12H4zM9 7l1.5-3h3L15 7M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6', pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4',
+  play:'M5 4h14v16H5zM10 9l5 3-5 3z', globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+  users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6',
+  chat:'M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z', store:'M4 7h16v12H4zM9 7V4h6v3M4 12h16', bot:'M12 8V4H8M4 12h16v8H4zM9 16h.01M15 16h.01',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', idea:'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z',
+  heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z', none:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12h8',
+  pen:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3', chart:'M4 20V10M10 20V4M16 20v-7M22 20H2', check:'M5 12l5 5 9-10', glass:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5', sled:'M3 16h16a3 3 0 0 0 3-3M6 16V9h11l3 7M9 9V6h5', trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4v4h-4', drop:'M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z', book:'M4 5h7v14H4zM13 5h7v14h-7', arrow:'M5 12h14M13 6l6 6-6 6', tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01', doc:'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3', cal:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4', run:'M13 4a2 2 0 1 0 0 .1M7 21l3-7 3 3v5M10 14l1-5 4 3 3-1M6 11l3-3 3 1'
+};
+const icon = (k, c) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+const PROD = a => a.kind === 'Un producto' || a.kind === 'Las dos cosas';
+const Q = [
+  {id:'name', type:'text', ph:'Ej: Dulce Tentación', say:() => ['¡Jo jo jo! Soy Papá Noel y estoy armando mi lista de negocios para esta Navidad.', 'Primero contame: ¿cómo se llama tu negocio?']},
+  {id:'kind', type:'one', say:a => [`¡Me encanta, ${a.name}! ¿Qué tengo que pasar a buscar por tu negocio esta Navidad?`], opts:[
+    {t:'Un producto', i:'gift'}, {t:'Un servicio', i:'star'}, {t:'Las dos cosas', i:'bag'}, {t:'Un voucher (si vendés servicios)', i:'tag'}]},
+  {id:'where', type:'many', say:() => ['¿Cómo pueden encontrar mis duendes tu negocio?', 'Podés marcar varias.'], opts:[
+    {t:'Alguien les contó de mí', i:'chat', v:1}, {t:'Me encuentran en Instagram', i:'cam', v:3}, {t:'Me encuentran en Google Maps', i:'pin', v:3}, {t:'La IA me recomienda', i:'bot', v:3}, {t:'Encuentran mi e-commerce en la web', i:'globe', v:2}]},
+  {id:'reply', type:'one', elf:true, say:() => ['Si mis duendes te escriben para hacer un pedido, ¿cómo les respondés?'], opts:[
+    {t:'Contesto cada consulta a mano, sin un proceso', i:'clock', v:1}, {t:'Tengo respuestas prearmadas', i:'chat', v:6}, {t:'Con WhatsApp Business y catálogo', i:'store', v:7}, {t:'Con un bot o respuestas automáticas', i:'bot', v:9}]},
+  {id:'content', type:'many', elf:true, say:a => [`¿Por qué mi equipo de duendes elegiría ${PROD(a) ? 'tus productos' : 'tus servicios'}?`, 'Te elegirían porque…'], opts:[
+    {t:'Vieron mis videos y les gustó lo que cuento', i:'play', v:4}, {t:'Es fácil pedir mis productos o servicios en la web', i:'globe', v:3}, {t:'Tengo muy buenos combos y ofertas', i:'tag', v:3}, {t:'No lo sé', i:'none', v:0, solo:true}]},
+  {id:'ai', type:'many', elf:true, say:() => ['Mis duendes ahora trabajan con inteligencia artificial. ¿Vos para qué la usás en tu negocio?'], opts:[
+    {t:'Escribir textos y posteos', i:'pen', v:3}, {t:'Diseñar imágenes', i:'img', v:3}, {t:'Responder clientes', i:'bot', v:3}, {t:'Ideas y análisis de ventas', i:'chart', v:3}, {t:'Todavía no la uso', i:'none', v:0, solo:true}]},
+  {id:'llm', type:'one', elf:true, say:() => ['Pregunta clave: si mis duendes le preguntan a ChatGPT o a Gemini por lo que vendés, ¿te encuentran a vos o a tu competencia?'], opts:[
+    {t:'Me encuentran a mí', i:'check', v:10}, {t:'Encuentran a mi competencia', i:'users', v:2}, {t:'Nunca lo probé', i:'none', v:3}]},
+  {id:'check', type:'one', elf:true, say:a => PROD(a) ? ['Mis duendes te preguntan si tenés justo el regalo que buscan. ¿Cómo te fijás si lo tenés?'] : ['Mis duendes te preguntan si tenés un turno libre para su regalo. ¿Cómo te fijás si estás disponible?'],
+    opts:a => PROD(a) ? [{t:'Lo pienso de memoria', i:'idea', v:2}, {t:'Reviso un cuaderno', i:'book', v:5}, {t:'Uso una hoja de cálculo o documento de stock', i:'doc', v:9}]
+                      : [{t:'Lo pienso de memoria', i:'idea', v:2}, {t:'Me fijo en una agenda de papel', i:'book', v:5}, {t:'Me fijo en un calendario digital', i:'cal', v:9}]},
+  {id:'stock', type:'one', say:() => ['Última: si te llueven los pedidos como a mí en diciembre, ¿llegás con todos?'], opts:[
+    {t:'Sí, tengo todo organizado', i:'check', v:10}, {t:'Llego, pero a las corridas', i:'run', v:6}, {t:'Se me complica bastante', i:'clock', v:3}, {t:'No, se me pierden pedidos', i:'none', v:1}]}
+];
+
+let ans = {}, step = 0;
+const log = $('log'), dock = $('dock');
+const scrollEnd = () => window.scrollTo({top:document.body.scrollHeight, behavior: fast ? 'auto' : 'smooth'});
+const bubble = (html, who) => { const d = document.createElement('div'); d.className = 'msg ' + (who === 'me' ? 'me' : 'santa g'); d.innerHTML = html; log.appendChild(d); scrollEnd(); return d; };
+
+async function say(lines) {
+  $('status').textContent = 'escribiendo…';
+  for (const l of lines) {
+    const t = bubble('<span class="typing" aria-label="escribiendo"><i></i><i></i><i></i></span>');
+    t.style.padding = '0';
+    await wait(500 + Math.min(l.length * 12, 900));
+    t.style.padding = ''; t.textContent = l;
+    scrollEnd();
+  }
+  $('status').textContent = 'en línea';
+}
+
+const PR = (c, x, y, anim, col, delay = 0, n = 3) => `<span class="pr" style="left:${x}px;top:${y}px;color:${col};animation:${anim} ${anim==='orbit'?'1.6s linear':anim==='run'?'.25s ease-in-out':'1.4s ease-in-out'} ${delay}s ${anim==='run'?12:n} both">` +
+  (IC[c] ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[c]}"/></svg>` : c) + '</span>';
+const RED = '#ff6b7d', GOLD = '#f2b544', GRN = '#3fbf7f', PINK = '#ff8ab8', ICE = '#8fd3ff', WHITE = '#fff';
+const SCENES = {
+  gift:   {elf:'yay',   p:[['gift',42,8,'popIn',RED,0,1],['star',52,0,'floatUp',GOLD,.4],['star',34,4,'floatUp',GOLD,.9]]},
+  service:{elf:'hmm',   p:[['star',42,8,'popIn',GOLD,0,1],['star',52,0,'floatUp',GOLD,.5],['star',34,4,'floatUp',GOLD,1]]},
+  search: {elf:'look',  p:[['glass',42,14,'wiggle',GOLD],['?',50,0,'floatUp',WHITE,.3],['?',38,0,'floatUp',WHITE,.9]]},
+  sled:   {elf:'hmm',   p:[['sled',24,20,'orbit',RED,0,3],['?',52,0,'floatUp',WHITE,.8]]},
+  lost:   {elf:'look',  p:[['?',30,6,'floatUp',RED,0],['?',44,0,'floatUp',GOLD,.4],['?',56,10,'floatUp',WHITE,.8]]},
+  stars:  {elf:'yay',   p:[['star',40,4,'floatUp',GOLD,0],['star',54,14,'floatUp',GOLD,.4],['star',30,0,'floatUp',GOLD,.8]]},
+  type:   {elf:'run',   p:[['chat',44,14,'wiggle',GRN],['drop',30,2,'floatUp',ICE,.5],['drop',8,0,'floatUp',ICE,1.1]]},
+  book:   {elf:'yay',   p:[['book',44,12,'flip',GOLD],['star',56,0,'floatUp',GOLD,.6]]},
+  hearts: {elf:'yay',   p:[['heart',40,8,'floatUp',PINK,0],['heart',54,16,'floatUp',PINK,.4],['heart',30,0,'floatUp',PINK,.8]]},
+  sleep:  {elf:'sleep', p:[['z',34,10,'floatUp',WHITE,0],['z',44,4,'floatUp',WHITE,.5],['z',54,0,'floatUp',WHITE,1],['clock',48,40,'pulse',GOLD]]},
+  nothing:{elf:'look',  p:[['glass',42,14,'wiggle',GOLD],['?',52,0,'floatUp',RED,.5]]},
+  tv:     {elf:'yay',   p:[['play',44,10,'pulse',RED],['star',56,0,'floatUp',GOLD,.5]]},
+  flash:  {elf:'hmm',   p:[['cam',44,12,'flash',WHITE]]},
+  robot:  {elf:'oops',  p:[['bot',44,36,'popIn',ICE,0,1],['!',50,6,'floatUp',ICE,.6]]},
+  wizard: {elf:'yay',   p:[['bot',44,30,'wiggle',ICE],['star',40,0,'floatUp',GOLD,0],['star',56,8,'floatUp',GOLD,.5]]},
+  aiok:   {elf:'hmm',   p:[['bot',44,20,'pulse',ICE]]},
+  trophy: {elf:'yay',   p:[['trophy',42,6,'popIn',GOLD,0,1],['star',56,0,'floatUp',GOLD,.5],['star',32,2,'floatUp',GOLD,1]]},
+  walk:   {elf:'walk',  p:[['arrow',44,14,'pulse',RED]]},
+  test:   {elf:'look',  p:[['glass',42,14,'wiggle',GOLD],['bot',48,40,'pulse',ICE]]},
+  gifts:  {elf:'yay',   p:[['gift',44,52,'drop',RED,0,1],['gift',44,34,'drop',GRN,.3,1],['gift',44,16,'drop',GOLD,.6,1]]},
+  run:    {elf:'run',   p:[['drop',30,4,'floatUp',ICE,0],['drop',10,0,'floatUp',ICE,.6],['gift',46,40,'wiggle',RED]]},
+  quick:  {elf:'yay',   p:[['chat',40,36,'popIn',GRN,0,1],['chat',48,18,'popIn',GRN,.3,1],['chat',40,0,'popIn',GRN,.6,1]]},
+  web:    {elf:'yay',   p:[['globe',44,16,'pulse',ICE],['check',52,0,'popIn',GRN,.6,1]]},
+  combo:  {elf:'yay',   p:[['tag',44,14,'wiggle',GOLD],['gift',30,0,'floatUp',RED,.4],['gift',54,4,'floatUp',GRN,.8]]},
+  think:  {elf:'hmm',   p:[['.',30,14,'floatUp',WHITE,0],['.',40,8,'floatUp',WHITE,.3],['?',50,0,'floatUp',WHITE,.6]]},
+  notebook:{elf:'look', p:[['book',44,14,'flip',GOLD,0,4]]},
+  sheet:  {elf:'yay',   p:[['doc',44,14,'popIn',ICE,0,1],['check',54,0,'popIn',GRN,.5,1]]},
+  calendar:{elf:'yay',  p:[['cal',44,14,'popIn',ICE,0,1],['check',54,0,'popIn',GRN,.5,1]]},
+  lose:   {elf:'oops',  p:[['gift',40,20,'tumble',RED,0,2],['gift',50,14,'tumble',GOLD,.5,2]]}
+};
+const ELFANIM = {yay:'yay 1s ease-in-out 2', oops:'oops 1.8s ease-in-out', hmm:'hmm 1.4s ease-in-out 2', look:'look 1.6s steps(1) 2', run:'run .25s ease-in-out 12', sleep:'sleep 1.6s ease-in-out 3', walk:'walk 2.4s ease-in-out'};
+
+function react(id, v) {
+  const has = t => Array.isArray(v) && v.some(o => o.t === t);
+  const R = (fx, sc, t) => ({fx, sc, t});
+  if (id === 'kind') return v.t === 'Un servicio' ? R('hmm', 'service', '¡Un servicio! No entra en el trineo… pero igual es un regalazo.') : v.t.startsWith('Un voucher') ? R('yay', 'combo', '¡Un voucher! Entra en cualquier sobre del trineo y le encanta a todo el mundo.') : R('yay', 'gift', '¡Bien! Ya voy preparando el trineo para cargar paquetes.');
+  if (id === 'where') {
+    if (v.length === 1 && has('Alguien les contó de mí')) return R('oops', 'lost', 'Nos contaron de vos, pero nadie nos supo decir dónde estás… ¡nos perdimos!');
+    if (!has('Me encuentran en Instagram')) return R('hmm', 'search', 'Los duendes nos pasamos el día en Instagram buscando regalos. Si no estás ahí, me parece que no te vamos a encontrar.');
+    if (!has('Me encuentran en Google Maps')) return R('hmm', 'sled', 'Ojo: el trineo se guía con Google Maps. Sin eso, Rodolfo da vueltas y vueltas y no llega a tu puerta.');
+    if (has('La IA me recomienda')) return R('yay', 'stars', '¡Hasta la IA nos habló de vos! Ya te marcamos en el mapa del taller.');
+    return R('yay', 'stars', '¡Listo! Con eso ya sabemos dónde buscarte.');
+  }
+  if (id === 'reply') return {1:R('oops', 'sleep', 'Te escribí, esperé, esperé… y me quedé dormido. Cuando me desperté, el trineo ya se había ido.'),
+    6:R('yay', 'quick', '¡Pum, pum, pum! Me contestaste todo al toque. Así da gusto.'),
+    7:R('yay', 'book', '¡Catálogo! Nos encanta elegir los regalos mirando las fotos.'),
+    9:R('yay', 'hearts', '¡Un bot! Te escribí a las 3 de la mañana y me contestó al toque. Me enamoré.')}[v.v];
+  if (id === 'content') {
+    if (has('No lo sé')) return R('oops', 'nothing', 'Busqué con la lupa una razón para elegirte… y no encontré ninguna. ¡Hay que darnos una!');
+    if (v.length >= 2) return R('yay', 'stars', '¡Nos convenciste por todos lados! Ya estás en la lista.');
+    if (has('Vieron mis videos y les gustó lo que cuento')) return R('yay', 'tv', '¡Me pasé la tarde mirando tus videos en vez de envolver regalos!');
+    if (has('Tengo muy buenos combos y ofertas')) return R('yay', 'combo', '¡Combos! Con eso armo varios regalos de una sola parada.');
+    return R('yay', 'web', '¡Entré a tu web y en dos clics ya tenía el regalo anotado!');
+  }
+  if (id === 'check') return v.v === 9 ? R('yay', v.t.includes('calendario') ? 'calendar' : 'sheet', '¡En dos segundos me dijiste que sí! Así da gusto anotarte en la lista.')
+    : v.v === 5 ? R('hmm', 'notebook', 'Pasaste tantas hojas que me quedé mirando los dibujitos del margen…')
+    : R('hmm', 'think', 'Te quedaste pensando tanto que se me congelaron las orejas.');
+  if (id === 'ai') {
+    if (has('Todavía no la uso')) return R('oops', 'robot', '¿Nada de IA? ¡En el taller ya tenemos un robot que envuelve regalos!');
+    if (v.length >= 3) return R('yay', 'wizard', '¡Sos un duende digital! Te quiero en el taller.');
+    return R('hmm', 'aiok', '¡Bien! Pero la IA te puede ayudar con mucho más que eso.');
+  }
+  if (id === 'llm') return v.v === 10 ? R('yay', 'trophy', '¡Lo probé y apareciste primero! Te ganaste una estrella dorada.') : v.v === 2 ? R('oops', 'walk', 'Uh… le pregunté a ChatGPT y me mandó a buscar el regalo al negocio de enfrente.') : R('hmm', 'test', '¡Probalo! Hoy los duendes le pedimos a la IA que nos diga dónde buscar cada regalo.');
+  if (id === 'stock') return v.v >= 10 ? R('yay', 'gifts', '¡Organizadísimo! Como el taller el 24 a la noche.') : v.v >= 6 ? R('hmm', 'run', 'A las corridas llego yo también… pero yo tengo renos.') : R('oops', 'lose', '¡Se te caen los paquetes! Y un regalo perdido duele más que uno sin abrir.');
+  return null;
+}
+
+async function elfSay(r) {
+  const el = $('elf'), sc = SCENES[r.sc];
+  el.classList.remove('off', 'fx-yay', 'fx-oops', 'fx-hmm');
+  void el.offsetWidth;
+  el.classList.add('fx-' + r.fx);
+  const row = document.createElement('div');
+  row.className = 'elfrow';
+  row.innerHTML = `<div class="scene" aria-hidden="true">${sprite(ELF, 3, `animation:${ELFANIM[sc.elf]};transform-origin:50% 100%`)}${sc.p.map(a => PR(...a)).join('')}</div>` +
+    '<div class="msg elfmsg"><small>Duende</small><span class="typing" aria-label="escribiendo"><i></i><i></i><i></i></span></div>';
+  log.appendChild(row); scrollEnd();
+  await wait(700 + Math.min(r.t.length * 12, 900));
+  const m = row.querySelector('.elfmsg');
+  m.querySelector('.typing').remove();
+  m.appendChild(document.createTextNode(r.t));
+  scrollEnd();
+  await wait(1800);
+}
+
+async function ask() {
+  const q = Q[step];
+  dock.innerHTML = '';
+  $('prog').style.width = (step / Q.length * 100) + '%';
+  $('elf').classList.toggle('off', !q.elf);
+  await say(q.say(ans));
+  if (q.type === 'text') {
+    dock.innerHTML = `<form class="ask" id="f"><label for="txt" style="position:absolute;left:-9999px">${esc(q.say(ans).slice(-1)[0])}</label><input id="txt" class="g" autocomplete="off" maxlength="40" placeholder="${esc(q.ph)}"><button class="send" aria-label="Enviar">${icon('check','#fff')}</button></form>`;
+    $('f').onsubmit = e => { e.preventDefault(); const v = $('txt').value.trim(); if (!v) { $('txt').focus(); return; } answer(v, v); };
+    if (matchMedia('(min-width:700px)').matches) $('txt').focus();
+  } else {
+    const one = q.type === 'one';
+    const opts = typeof q.opts === 'function' ? q.opts(ans) : q.opts;
+    const long = opts.some(o => o.t.length > 18);
+    dock.innerHTML = `<div class="opts${long ? ' one' : ''}">` + opts.map((o, i) =>
+      `<button class="opt g" data-i="${i}" aria-pressed="false" style="animation-delay:${i*60}ms">${icon(o.i,'#ff6b7d')}<span>${esc(o.t)}</span></button>`).join('') + '</div>' +
+      (one ? '' : '<button class="cta" id="done" disabled>Listo</button>');
+    const btns = [...dock.querySelectorAll('.opt')];
+    btns.forEach(b => b.onclick = () => {
+      const o = opts[+b.dataset.i];
+      if (one) return answer(o, o.t);
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      if (on) btns.forEach(x => { const ox = opts[+x.dataset.i]; if (x !== b && (o.solo || ox.solo)) x.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', String(on));
+      $('done').disabled = !btns.some(x => x.getAttribute('aria-pressed') === 'true');
+    });
+    if (!one) $('done').onclick = () => {
+      const sel = btns.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => opts[+x.dataset.i]);
+      answer(sel, sel.map(o => o.t).join(', '));
+    };
+  }
+  scrollEnd();
+}
+
+async function answer(val, text) {
+  const q = Q[step];
+  ans[q.id] = q.type === 'one' ? val.t : val;
+  if (q.type !== 'text') ans[q.id + 'V'] = q.type === 'one' ? val.v : Math.min(10, val.reduce((s, o) => s + o.v, 0));
+  dock.innerHTML = '';
+  bubble(esc(text), 'me');
+  await wait(350);
+  const r = react(q.id, val);
+  if (r) await elfSay(r);
+  step++;
+  if (step < Q.length) ask(); else finish();
+}
+
+const AREAS = {
+  Marketing:{t:'Tus clientes no te ven lo suficiente', p:'Mostrá más lo que vendés: videos cortos, fotos reales, opiniones de clientes y tu negocio bien cargado en Google Maps.'},
+  Ventas:{t:'Los pedidos se te escapan en el chat', p:'Ordená tu WhatsApp con catálogo, etiquetas y respuestas rápidas o automáticas, para que nadie se quede esperando.'},
+  'Uso de IA':{t:'Tu competencia ya trabaja con duendes de IA', p:'Usá la IA para crear contenido y responder más rápido, y trabajá tu presencia para que ChatGPT y Gemini recomienden tu negocio.'},
+  'Producción':{t:'Si vendés más, ¿llegás?', p:'Organizá pedidos, stock y tiempos de entrega antes del pico de diciembre, para no perder ventas por falta de capacidad.'}
+};
+const VERDICT = s => s >= 9 ? '¡Estás primero en mi lista!' : s >= 7 ? 'Estás en la lista de los buenos' : s >= 5 ? 'Estás cerca, pero te falta un empujón' : s >= 3 ? 'Mis renos no encuentran tu negocio' : 'Este año te toca carbón… salvo que lo cambies';
+
+async function finish() {
+  $('prog').style.width = '100%';
+  $('elf').classList.add('off');
+  await say(['¡Jo jo jo! Ya revisé tu negocio con mis duendes. Mirá tu resultado…']);
+  await wait(700);
+  const area = {
+    Marketing: Math.round((ans.whereV + ans.contentV) / 2),
+    Ventas: ans.replyV,
+    'Uso de IA': Math.round((ans.aiV + ans.llmV) / 2),
+    'Producción': Math.round((ans.checkV + ans.stockV) / 2)
+  };
+  const total = Math.max(1, Math.min(10, Math.round(area.Marketing * .3 + area.Ventas * .25 + area['Uso de IA'] * .2 + area['Producción'] * .25)));
+  const weak = Object.keys(area).sort((a, b) => area[a] - area[b])[0];
+  $('chat').hidden = true; $('result').hidden = false; window.scrollTo(0, 0);
+  $('verdict').textContent = VERDICT(total);
+  $('fixTitle').textContent = 'Área a mejorar: ' + weak + '. ' + AREAS[weak].t;
+  $('fixText').textContent = AREAS[weak].p;
+  const col = v => v >= 7 ? 'var(--green)' : v >= 4 ? 'var(--gold)' : 'var(--red2)';
+  $('bars').innerHTML = Object.entries(area).map(([k, v]) => `<div class="row"><div><span>${k}</span><span>${v}/10</span></div><div class="bar"><i style="width:${v*10}%;background:${col(v)}"></i></div></div>`).join('');
+  const tier = total >= 8 ? 'top' : total >= 3 ? 'mid' : 'low';
+  const conf = tier === 'top' ? Array.from({length:18}, (_, i) => `<i class="conf" style="left:${(i*53)%100}%;background:${['#e0263c','#f2b544','#3fbf7f','#fff'][i%4]};animation-duration:${1.8+(i%5)*.4}s;animation-delay:${-i*.27}s"></i>`).join('') : '';
+  $('stage').innerHTML = conf + (tier === 'low'
+    ? `<div class="sign">¡La próxima Navidad es tuya!</div><div class="peek" role="img" aria-label="Duende con un cartel">${sprite(ELF, 6)}</div>`
+    : `<div class="${tier === 'top' ? 'hop' : 'bob'}" role="img" aria-label="Papá Noel">${sprite(SANTA, 6)}</div><div class="${tier === 'top' ? 'fx-yay' : 'pump'}" style="${tier === 'top' ? 'animation-iteration-count:infinite' : ''}" role="img" aria-label="${tier === 'top' ? 'Duende festejando' : 'Duende con ganas de mejorar'}">${sprite(ELF, 6)}</div>`);
+  let line = tier === 'top' ? '¡Jo jo jo! En el taller estamos saltando de alegría. Tu negocio está entre los mejores de esta Navidad.'
+    : total >= 5 ? '¡Me arremango y te ayudo! Con un par de ajustes llegás primero a la lista.'
+    : tier === 'mid' ? '¡Vamos que se puede! Todavía hay tiempo para que tu negocio entre en la lista.'
+    : 'No te preocupes: ¡la próxima Navidad es tuya! Y si arrancás hoy, capaz que esta también.';
+  if (RETO) line += total > RETO.s ? ` Y encima le ganaste a ${RETO.n} (${RETO.s}/10).` : total === RETO.s ? ` Empataste con ${RETO.n}: los dos sacaron ${total}/10.` : ` ${RETO.n} te ganó por ${RETO.s - total}… ¡a mejorar!`;
+  $('elfSay').innerHTML = '<small>Duende</small>'; $('elfSay').append(line);
+  track('navidad_resultado', {puntaje: total, area_debil: weak});
+  RES = {total, name: ans.name, verdict: VERDICT(total), tier, area};
+  $('preview').src = card(1080, 1920).toDataURL('image/png');
+  const link = location.href.split(/[?#]/)[0] + `?reto=${total}&de=${encodeURIComponent(ans.name)}`;
+  const reto = `Mi negocio ${ans.name} sacó ${total}/10 en la calculadora de Papá Noel. ¿El tuyo está más preparado para esta Navidad? Probá acá: ${link}`;
+  $('duelWa').href = 'https://wa.me/?text=' + encodeURIComponent(reto);
+  $('duelWa').onclick = () => track('navidad_desafio', {canal: 'whatsapp'});
+  $('wa').onclick = () => track('generate_lead', {method: 'whatsapp', link_location: 'navidad'});
+  $('duelCopy').onclick = async () => { track('navidad_desafio', {canal: 'copiar'}); try { await navigator.clipboard.writeText(reto); $('duelNote').textContent = '¡Link copiado! Pegalo donde quieras.'; } catch { $('duelNote').textContent = link; } };
+  const msg = `¡Hola Bruno! Hice la calculadora de Papá Noel con mi negocio ${ans.name}: me dio ${total}/10 y tengo que mejorar ${weak.toLowerCase()}. ¿Me ayudás?`;
+  $('wa').href = 'https://wa.me/5493585328363?text=' + encodeURIComponent(msg);
+  $('arc').setAttribute('stroke-dasharray', '0 100');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('arc').setAttribute('stroke-dasharray', `${total * 10} 100`)));
+  let n = 0; const tick = setInterval(() => { $('score').textContent = ++n; if (n >= total) clearInterval(tick); }, fast ? 1 : 110);
+}
+
+let RES = null;
+function wrap(c, text, x, y, max, lh) {
+  const words = text.split(' '); let line = '', lines = [];
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; }
+  lines.push(line); lines.forEach((l, i) => c.fillText(l, x, y + i * lh)); return lines.length * lh;
+}
+function drawSprite(c, map, x, y, px) { map.forEach((row, j) => [...row].forEach((ch, i) => { if (PAL[ch]) { c.fillStyle = PAL[ch]; c.fillRect(x + i * px, y + j * px, px, px); } })); }
+function card(W, H) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const F = 'Sora, system-ui, sans-serif', tall = H > W;
+  c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+  let g = c.createRadialGradient(W * .3, H * .12, 0, W * .3, H * .12, W * .9); g.addColorStop(0, 'rgba(224,38,60,.6)'); g.addColorStop(1, 'rgba(224,38,60,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(W * .9, H * .95, 0, W * .9, H * .95, W * .7); g.addColorStop(0, 'rgba(31,122,77,.45)'); g.addColorStop(1, 'rgba(31,122,77,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(255,255,255,${.15 + (i % 4) * .1})`; c.beginPath(); c.arc((i * 197) % W, (i * 331) % H, 2 + i % 3, 0, 7); c.fill(); }
+  if (RES.tier === 'top') for (let i = 0; i < 40; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % (H * .45)); c.rotate(i); c.fillStyle = ['#e0263c','#f2b544','#3fbf7f','#fff'][i % 4]; c.fillRect(-6, -10, 12, 20); c.restore(); }
+  c.textAlign = 'center'; c.fillStyle = '#c9c9c9'; c.font = `600 ${tall ? 38 : 32}px ${F}`; c.fillText('Calculadora de Papá Noel', W / 2, tall ? 150 : 90);
+  const px = tall ? 18 : 12, sy = tall ? 230 : 130;
+  if (RES.tier === 'low') drawSprite(c, ELF, W / 2 - 6 * px, sy, px);
+  else { drawSprite(c, SANTA, W / 2 - 17 * px, sy, px); drawSprite(c, ELF, W / 2 + 3 * px, sy + 2 * px * 1, px); }
+  let y = sy + 18 * px + (tall ? 110 : 70);
+  c.fillStyle = '#fff'; c.font = `700 ${tall ? 54 : 44}px ${F}`; y += wrap(c, RES.name, W / 2, y, W - 160, tall ? 64 : 52);
+  c.font = `800 ${tall ? 260 : 170}px ${F}`; c.fillStyle = '#fff'; const sc = String(RES.total); const sw = c.measureText(sc).width;
+  c.font = `600 ${tall ? 80 : 56}px ${F}`; const tw = c.measureText('/10').width;
+  const bx = W / 2 - (sw + tw) / 2, by = y + (tall ? 230 : 150);
+  c.textAlign = 'left'; c.font = `800 ${tall ? 260 : 170}px ${F}`; c.fillStyle = '#ff4b60'; c.fillText(sc, bx, by);
+  c.font = `600 ${tall ? 80 : 56}px ${F}`; c.fillStyle = '#9a9a9a'; c.fillText('/10', bx + sw + 8, by);
+  c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `700 ${tall ? 56 : 40}px ${F}`; y = by + (tall ? 110 : 70); y += wrap(c, RES.verdict, W / 2, y, W - 160, tall ? 68 : 50);
+  if (tall) {
+    y += 70; const bw = W - 280, bx0 = 140;
+    Object.entries(RES.area).forEach(([k, v]) => {
+      c.textAlign = 'left'; c.font = `400 36px ${F}`; c.fillStyle = '#d6d6d6'; c.fillText(k, bx0, y);
+      c.textAlign = 'right'; c.fillText(v + '/10', bx0 + bw, y);
+      c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect(bx0, y + 22, bw, 16, 8); c.fill();
+      c.fillStyle = v >= 7 ? '#3fbf7f' : v >= 4 ? '#f2b544' : '#ff4b60'; c.beginPath(); c.roundRect(bx0, y + 22, Math.max(16, bw * v / 10), 16, 8); c.fill();
+      y += 100;
+    });
+    c.textAlign = 'center';
+  }
+  c.font = `400 ${tall ? 38 : 28}px ${F}`; c.fillStyle = '#d0d0d0'; wrap(c, '¿Tu negocio está más preparado? Hacé el test y comparemos.', W / 2, H - (tall ? 230 : 110), W - 200, tall ? 50 : 38);
+  c.font = `600 ${tall ? 32 : 24}px ${F}`; c.fillStyle = '#ff6b7d'; c.fillText('Bruno Marketing Lab', W / 2, H - (tall ? 100 : 40));
+  return cv;
+}
+async function shareCard(W, H, file) {
+  const note = $('shNote'); note.textContent = 'Preparando la imagen…';
+  try { await document.fonts.ready; } catch {}
+  const cv = card(W, H);
+  cv.toBlob(async blob => {
+    try {
+      const f = new File([blob], file, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Mi resultado navideño'}); note.textContent = '¡Listo para compartir!'; return; }
+    } catch (e) { if (e && e.name === 'AbortError') { note.textContent = ''; return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
+    note.textContent = 'Si no se descargó, mantené apretada la imagen de la izquierda y guardala.';
+  }, 'image/png');
+}
+$('shStory').onclick = () => track('navidad_compartir', {formato: 'historia'}) || shareCard(1080, 1920, 'resultado-navidad-historia.png');
+$('shSquare').onclick = () => track('navidad_compartir', {formato: 'cuadrada'}) || shareCard(1080, 1080, 'resultado-navidad.png');
+
+$('start').onclick = () => { track('navidad_inicio', {desafio: RETO ? 'si' : 'no'}); $('intro').hidden = true; $('chat').hidden = false; ask(); };
+$('again').onclick = () => { ans = {}; step = 0; log.innerHTML = ''; $('score').textContent = '0'; $('result').hidden = true; $('chat').hidden = false; window.scrollTo(0, 0); ask(); };
+}
+</script>
+</body>
+</html>
