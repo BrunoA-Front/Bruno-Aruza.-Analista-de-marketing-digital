@@ -101,8 +101,21 @@ button,input{font:inherit;color:inherit}
 #intro h1{margin:0;font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
 #intro p{margin:0;color:var(--soft);max-width:34ch}
 .shadow{width:130px;height:12px;border-radius:50%;background:rgba(224,38,60,.4);filter:blur(5px);margin-top:-10px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.chip{font-size:13px;padding:6px 12px;border-radius:20px;color:var(--soft)}
+.meta{margin:0;font-size:13px;color:var(--dim)}
+.top2{position:relative;display:flex;align-items:center;justify-content:center;gap:20px}
+.num2{line-height:1}
+.num2 b{font-size:72px;font-weight:800;color:var(--red2)}
+.num2 span{font-size:22px;color:var(--dim)}
+.segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;width:130px;margin-top:8px}
+.segs i{height:8px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .3s}
+.segs i.on{background:var(--red2)}
+.card.sharebox{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border-color:rgba(255,75,96,.45)}
+.sharebox img{width:96px;border-radius:10px;border:1px solid var(--edge);display:block}
+.sharebox .cta{min-height:50px;font-size:15px;margin-top:4px}
+.more{background:none;border:0;color:var(--soft);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;margin:0 auto;padding:6px 12px;min-height:44px}
+.arw{display:block;font-size:22px;color:#ff6b7d;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(6px)}}
+#detail{display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 #chat{padding-bottom:0}
 .top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-end;gap:12px;margin:calc(-24px - env(safe-area-inset-top,0px)) -16px 0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 14px;background:linear-gradient(#000 75%,rgba(0,0,0,0))}
 .who{flex:1}
@@ -145,14 +158,14 @@ button,input{font:inherit;color:inherit}
 .fix h3{margin:0;font-size:15px;color:#ff8a98}
 .fix p{margin:0;font-size:15px;color:#e2e2e2}
 .small{font-size:13px;color:var(--dim);text-align:center;margin:0}
-.stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:18px;min-height:150px;padding-top:20px}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:10px}
 .conf{position:absolute;top:0;width:6px;height:11px;border-radius:1px;animation:confetti linear infinite}
 @keyframes confetti{from{transform:translateY(-10px) rotate(0)}to{transform:translateY(180px) rotate(540deg);opacity:0}}
 @keyframes pump{0%,100%{transform:none}30%{transform:translateY(-12px) scaleY(1.06)}55%{transform:scaleY(.9)}}
 @keyframes peek{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(-6deg)}}
 .pump{animation:pump .8s ease-in-out infinite;transform-origin:50% 100%}
 .peek{animation:peek 1.6s ease-in-out infinite}
-.sign{background:#7a4a22;border:3px solid #4a2a10;color:#fff;font-weight:800;font-size:13px;line-height:1.25;padding:8px 10px;max-width:130px;text-align:center;transform:rotate(-5deg);box-shadow:4px 4px 0 #2a1608;align-self:center}
+.sign{background:#7a4a22;border:3px solid #4a2a10;color:#fff;font-weight:800;font-size:12px;line-height:1.25;padding:6px 8px;max-width:96px;text-align:center;transform:rotate(-5deg);box-shadow:4px 4px 0 #2a1608;align-self:center}
 .say{align-self:stretch;text-align:center;max-width:none}
 .sec h3{margin:0;font-size:17px}
 .sec p{margin:0;font-size:14px;color:var(--soft)}
@@ -166,6 +179,7 @@ button,input{font:inherit;color:inherit}
 .duel{display:flex;gap:14px;align-items:center}
 .duel>.peek{flex-shrink:0}
 .note{font-size:13px;color:var(--green);min-height:18px;margin:0;text-align:center}
+.note:empty{display:none}
 .reto{border-radius:16px;padding:12px 14px;font-size:15px;max-width:34ch;border-color:rgba(255,75,96,.6)}
 .ghost{background:none;border:1px solid var(--edge);border-radius:16px;min-height:48px;cursor:pointer;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -183,9 +197,9 @@ button,input{font:inherit;color:inherit}
     <div class="reto g" id="reto" hidden></div>
     <h1>¿Papá Noel va a elegir tu negocio esta Navidad?</h1>
     <p>Contestale unas preguntas y descubrí del 1 al 10 tus chances de vender como nunca, y qué tenés que mejorar.</p>
-    <div class="chips"><span class="chip g">9 preguntas</span><span class="chip g">2 minutos</span><span class="chip g">Resultado al instante</span></div>
+    <button class="cta" id="start" style="margin-top:6px">Hablar con Papá Noel</button>
+    <p class="meta">9 preguntas · 2 minutos · resultado al instante</p>
     <div style="flex:1;min-height:16px"></div>
-    <button class="cta" id="start">Hablar con Papá Noel</button>
   </section>
 
   <section class="screen" id="chat" hidden>
@@ -200,35 +214,35 @@ button,input{font:inherit;color:inherit}
 
   <section class="screen" id="result" hidden>
     <div class="brand">Tu resultado, según Papá Noel</div>
-    <div class="stage" id="stage"></div>
-    <div class="gauge">
-      <svg viewBox="0 0 240 132" aria-hidden="true"><path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round" pathLength="100"/><path id="arc" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="#ff4b60" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
-      <div class="num"><b id="score">0</b><span>/10</span></div>
+    <div class="top2">
+      <div class="stage" id="stage"></div>
+      <div><div class="num2"><b id="score">0</b><span>/10</span></div><div class="segs" id="segs" aria-hidden="true"></div></div>
     </div>
     <h2 id="verdict"></h2>
-    <div class="msg elfmsg say" id="elfSay"></div>
-    <div class="card g fix"><h3 id="fixTitle"></h3><p id="fixText"></p></div>
-    <div class="card g" id="bars"></div>
-    <a class="cta" id="wa" href="#">Mejorar mis chances con Bruno</a>
-    <p class="small">WhatsApp de Bruno: +54 9 3585 32-8363</p>
-    <div class="card g sec">
-      <h3>Compartí tu resultado</h3>
-      <div class="share">
-        <img id="preview" alt="Vista previa de la imagen para compartir">
-        <div class="btns">
-          <button class="btn2 g" id="shStory">Para tu historia</button>
-          <button class="btn2 g" id="shSquare">Imagen PNG cuadrada</button>
-        </div>
+    <div class="card g sharebox">
+      <img id="preview" alt="Vista previa de tu historia">
+      <div>
+        <h3 style="margin:0;font-size:17px">Compartilo en tu historia</h3>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--soft)">Mostrá tu puntaje y desafiá a otros negocios a superarlo.</p>
+        <button class="cta" id="shStory">Compartir en mi historia</button>
       </div>
-      <p class="note" id="shNote" aria-live="polite"></p>
     </div>
-    <div class="card g sec">
-      <div class="duel"><div class="peek" id="duelElf" role="img" aria-label="Duende desafiante"></div><div><h3>¿Quién está más preparado?</h3><p id="duelText">Mandale el link a un amigo o a un negocio amigo y fijate quién saca más puntos esta Navidad.</p></div></div>
-      <a class="btn2 green" id="duelWa" href="#">Desafiar por WhatsApp</a>
-      <button class="btn2 g" id="duelCopy">Copiar link del desafío</button>
-      <p class="note" id="duelNote" aria-live="polite"></p>
+    <p class="note" id="shNote" aria-live="polite"></p>
+    <button class="more" id="more">Seguí bajando: tu diagnóstico y el desafío<span class="arw" aria-hidden="true">↓</span></button>
+    <div id="detail">
+      <div class="msg elfmsg say" id="elfSay"></div>
+      <div class="card g fix"><h3 id="fixTitle"></h3><p id="fixText"></p></div>
+      <div class="card g" id="bars"></div>
+      <a class="cta" id="wa" href="#">Mejorar mis chances con Bruno</a>
+      <p class="small">WhatsApp de Bruno: +54 9 3585 32-8363</p>
+      <div class="card g sec">
+        <div class="duel"><div class="peek" id="duelElf" role="img" aria-label="Duende desafiante"></div><div><h3>¿Quién está más preparado?</h3><p id="duelText">Mandale el link a un amigo o a un negocio amigo y fijate quién saca más puntos esta Navidad.</p></div></div>
+        <a class="btn2 green" id="duelWa" href="#">Desafiar por WhatsApp</a>
+        <button class="btn2 g" id="duelCopy">Copiar link del desafío</button>
+        <p class="note" id="duelNote" aria-live="polite"></p>
+      </div>
+      <button class="ghost" id="again">Volver a empezar</button>
     </div>
-    <button class="ghost" id="again">Volver a empezar</button>
   </section>
 </main>
 
@@ -477,8 +491,8 @@ async function finish() {
   const tier = total >= 8 ? 'top' : total >= 3 ? 'mid' : 'low';
   const conf = tier === 'top' ? Array.from({length:18}, (_, i) => `<i class="conf" style="left:${(i*53)%100}%;background:${['#e0263c','#f2b544','#3fbf7f','#fff'][i%4]};animation-duration:${1.8+(i%5)*.4}s;animation-delay:${-i*.27}s"></i>`).join('') : '';
   $('stage').innerHTML = conf + (tier === 'low'
-    ? `<div class="sign">¡La próxima Navidad es tuya!</div><div class="peek" role="img" aria-label="Duende con un cartel">${sprite(ELF, 6)}</div>`
-    : `<div class="${tier === 'top' ? 'hop' : 'bob'}" role="img" aria-label="Papá Noel">${sprite(SANTA, 6)}</div><div class="${tier === 'top' ? 'fx-yay' : 'pump'}" style="${tier === 'top' ? 'animation-iteration-count:infinite' : ''}" role="img" aria-label="${tier === 'top' ? 'Duende festejando' : 'Duende con ganas de mejorar'}">${sprite(ELF, 6)}</div>`);
+    ? `<div class="sign">¡La próxima Navidad es tuya!</div><div class="peek" role="img" aria-label="Duende con un cartel">${sprite(ELF, 5)}</div>`
+    : `<div class="${tier === 'top' ? 'hop' : 'bob'}" role="img" aria-label="Papá Noel">${sprite(SANTA, 5)}</div><div class="${tier === 'top' ? 'fx-yay' : 'pump'}" style="${tier === 'top' ? 'animation-iteration-count:infinite' : ''}" role="img" aria-label="${tier === 'top' ? 'Duende festejando' : 'Duende con ganas de mejorar'}">${sprite(ELF, 4)}</div>`);
   let line = tier === 'top' ? '¡Jo jo jo! En el taller estamos saltando de alegría. Tu negocio está entre los mejores de esta Navidad.'
     : total >= 5 ? '¡Me arremango y te ayudo! Con un par de ajustes llegás primero a la lista.'
     : tier === 'mid' ? '¡Vamos que se puede! Todavía hay tiempo para que tu negocio entre en la lista.'
@@ -496,8 +510,8 @@ async function finish() {
   $('duelCopy').onclick = async () => { track('navidad_desafio', {canal: 'copiar'}); try { await navigator.clipboard.writeText(reto); $('duelNote').textContent = '¡Link copiado! Pegalo donde quieras.'; } catch { $('duelNote').textContent = link; } };
   const msg = `¡Hola Bruno! Hice la calculadora de Papá Noel con mi negocio ${ans.name}: me dio ${total}/10 y tengo que mejorar ${weak.toLowerCase()}. ¿Me ayudás?`;
   $('wa').href = 'https://wa.me/5493585328363?text=' + encodeURIComponent(msg);
-  $('arc').setAttribute('stroke-dasharray', '0 100');
-  requestAnimationFrame(() => requestAnimationFrame(() => $('arc').setAttribute('stroke-dasharray', `${total * 10} 100`)));
+  $('segs').innerHTML = '<i></i>'.repeat(10);
+  [...$('segs').children].forEach((el, i) => { if (i < total) setTimeout(() => el.classList.add('on'), fast ? 0 : 120 * (i + 1)); });
   let n = 0; const tick = setInterval(() => { $('score').textContent = ++n; if (n >= total) clearInterval(tick); }, fast ? 1 : 110);
 }
 
@@ -553,11 +567,11 @@ async function shareCard(W, H, file) {
       if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Mi resultado navideño'}); note.textContent = '¡Listo para compartir!'; return; }
     } catch (e) { if (e && e.name === 'AbortError') { note.textContent = ''; return; } }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; document.body.appendChild(a); a.click(); a.remove();
-    note.textContent = 'Si no se descargó, mantené apretada la imagen de la izquierda y guardala.';
+    note.textContent = 'Si no se abrió el menú para compartir, la imagen se descargó: subila a tu historia desde la galería. Si tampoco, mantené apretada la vista previa y guardala.';
   }, 'image/png');
 }
 $('shStory').onclick = () => track('navidad_compartir', {formato: 'historia'}) || shareCard(1080, 1920, 'resultado-navidad-historia.png');
-$('shSquare').onclick = () => track('navidad_compartir', {formato: 'cuadrada'}) || shareCard(1080, 1080, 'resultado-navidad.png');
+$('more').onclick = () => $('detail').scrollIntoView({behavior: fast ? 'auto' : 'smooth', block: 'start'});
 
 $('start').onclick = () => { track('navidad_inicio', {desafio: RETO ? 'si' : 'no'}); $('intro').hidden = true; $('chat').hidden = false; ask(); };
 $('again').onclick = () => { ans = {}; step = 0; log.innerHTML = ''; $('score').textContent = '0'; $('result').hidden = true; $('chat').hidden = false; window.scrollTo(0, 0); ask(); };
