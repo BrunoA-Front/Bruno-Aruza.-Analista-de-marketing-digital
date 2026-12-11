@@ -20,14 +20,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>¿Papá Noel va a elegir tu negocio? | Calculadora navideña de Bruno Marketing Lab</title>
+<title>El Test de los Duendes | ¿Papá Noel va a elegir tu negocio? · Bruno Marketing Lab</title>
 <meta name="description" content="Test navideño gratis para negocios: respondé 9 preguntas en un chat con Papá Noel y descubrí del 1 al 10 tus chances de vender esta Navidad y qué área mejorar: marketing, ventas, IA o producción.">
 <meta name="author" content="Bruno Aruza">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/">
-<meta property="og:title" content="¿Papá Noel va a elegir tu negocio esta Navidad?">
+<meta property="og:title" content="El Test de los Duendes: ¿Papá Noel va a elegir tu negocio esta Navidad?">
 <meta property="og:description" content="Respondé 9 preguntas en un chat con Papá Noel y descubrí del 1 al 10 qué tan preparado está tu negocio para vender. Después desafiá a un amigo.">
-<meta property="og:image" content="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/og.png">
+<meta property="og:image" content="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/og.jpg">
 <meta property="og:url" content="https://brunoa-front.github.io/Bruno-Aruza.-Analista-de-marketing-digital/navidad/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -192,7 +192,7 @@ button,input{font:inherit;color:inherit}
 
 <main class="app">
   <section class="screen" id="intro">
-    <div class="brand">Bruno Marketing Lab</div>
+    <div class="brand">El Test de los Duendes · Bruno Marketing Lab</div>
     <div style="flex:1;min-height:16px"></div>
     <div class="bob" id="bigSanta" role="img" aria-label="Papá Noel en pixel art"></div>
     <div class="shadow"></div>
@@ -505,12 +505,12 @@ async function finish() {
   RES = {total, name: ans.name, verdict: VERDICT(total), tier, area};
   $('preview').src = card(1080, 1920).toDataURL('image/png');
   const link = location.href.split(/[?#]/)[0] + `?reto=${total}&de=${encodeURIComponent(ans.name)}`;
-  const reto = `Mi negocio ${ans.name} sacó ${total}/10 en la calculadora de Papá Noel. ¿El tuyo está más preparado para esta Navidad? Probá acá: ${link}`;
+  const reto = `Mi negocio ${ans.name} sacó ${total}/10 en El Test de los Duendes. ¿El tuyo está más preparado para esta Navidad? Probá acá: ${link}`;
   $('duelWa').href = 'https://wa.me/?text=' + encodeURIComponent(reto);
   $('duelWa').onclick = () => track('navidad_desafio', {canal: 'whatsapp'});
   $('wa').onclick = () => track('generate_lead', {method: 'whatsapp', link_location: 'navidad'});
   $('duelCopy').onclick = async () => { track('navidad_desafio', {canal: 'copiar'}); try { await navigator.clipboard.writeText(reto); $('duelNote').textContent = '¡Link copiado! Pegalo donde quieras.'; } catch { $('duelNote').textContent = link; } };
-  const msg = `¡Hola Bruno! Hice la calculadora de Papá Noel con mi negocio ${ans.name}: me dio ${total}/10 y tengo que mejorar ${weak.toLowerCase()}. ¿Me ayudás?`;
+  const msg = `¡Hola Bruno! Hice El Test de los Duendes con mi negocio ${ans.name}: me dio ${total}/10 y tengo que mejorar ${weak.toLowerCase()}. ¿Me ayudás?`;
   $('wa').href = 'https://wa.me/5493585328363?text=' + encodeURIComponent(msg);
   $('segs').innerHTML = '<i></i>'.repeat(10);
   [...$('segs').children].forEach((el, i) => { if (i < total) setTimeout(() => el.classList.add('on'), fast ? 0 : 120 * (i + 1)); });
@@ -532,7 +532,7 @@ function card(W, H) {
   g = c.createRadialGradient(W * .9, H * .95, 0, W * .9, H * .95, W * .7); g.addColorStop(0, 'rgba(31,122,77,.45)'); g.addColorStop(1, 'rgba(31,122,77,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(255,255,255,${.15 + (i % 4) * .1})`; c.beginPath(); c.arc((i * 197) % W, (i * 331) % H, 2 + i % 3, 0, 7); c.fill(); }
   if (RES.tier === 'top') for (let i = 0; i < 40; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % (H * .45)); c.rotate(i); c.fillStyle = ['#e0263c','#f2b544','#3fbf7f','#fff'][i % 4]; c.fillRect(-6, -10, 12, 20); c.restore(); }
-  c.textAlign = 'center'; c.fillStyle = '#c9c9c9'; c.font = `600 ${tall ? 38 : 32}px ${F}`; c.fillText('Calculadora de Papá Noel', W / 2, tall ? 150 : 90);
+  c.textAlign = 'center'; c.fillStyle = '#c9c9c9'; c.font = `600 ${tall ? 38 : 32}px ${F}`; c.fillText('El Test de los Duendes', W / 2, tall ? 150 : 90);
   const px = tall ? 18 : 12, sy = tall ? 230 : 130;
   if (RES.tier === 'low') drawSprite(c, ELF, W / 2 - 6 * px, sy, px);
   else { drawSprite(c, SANTA, W / 2 - 17 * px, sy, px); drawSprite(c, ELF, W / 2 + 3 * px, sy + 2 * px * 1, px); }
