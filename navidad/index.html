@@ -104,12 +104,14 @@ button,input{font:inherit;color:inherit}
 .meta{margin:0;font-size:13px;color:var(--dim)}
 .top2{position:relative;display:flex;align-items:center;justify-content:center;gap:20px}
 .num2{line-height:1}
-.num2 b{font-size:72px;font-weight:800;color:var(--red2)}
+.num2 b{font-size:72px;font-weight:800;color:#4cd38a}
 .num2 span{font-size:22px;color:var(--dim)}
 .segs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;width:130px;margin-top:8px}
 .segs i{height:8px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .3s}
-.segs i.on{background:var(--red2)}
-.card.sharebox{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border-color:rgba(255,75,96,.45)}
+.segs i.on{background:#4cd38a}
+.card.sharebox{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border-color:rgba(76,211,138,.45)}
+.cta.go{background:#1f9d5a;box-shadow:0 10px 40px rgba(63,191,127,.35)}
+.cta.go:hover{background:#25b066}
 .sharebox img{width:96px;border-radius:10px;border:1px solid var(--edge);display:block}
 .sharebox .cta{min-height:50px;font-size:15px;margin-top:4px}
 .more{background:none;border:0;color:var(--soft);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;margin:0 auto;padding:6px 12px;min-height:44px}
@@ -224,7 +226,7 @@ button,input{font:inherit;color:inherit}
       <div>
         <h3 style="margin:0;font-size:17px">Compartilo en tu historia</h3>
         <p style="margin:4px 0 0;font-size:14px;color:var(--soft)">Mostrá tu puntaje y desafiá a otros negocios a superarlo.</p>
-        <button class="cta" id="shStory">Compartir en mi historia</button>
+        <button class="cta go" id="shStory">Compartir en mi historia</button>
       </div>
     </div>
     <p class="note" id="shNote" aria-live="polite"></p>
@@ -539,7 +541,7 @@ function card(W, H) {
   c.font = `800 ${tall ? 260 : 170}px ${F}`; c.fillStyle = '#fff'; const sc = String(RES.total); const sw = c.measureText(sc).width;
   c.font = `600 ${tall ? 80 : 56}px ${F}`; const tw = c.measureText('/10').width;
   const bx = W / 2 - (sw + tw) / 2, by = y + (tall ? 230 : 150);
-  c.textAlign = 'left'; c.font = `800 ${tall ? 260 : 170}px ${F}`; c.fillStyle = '#ff4b60'; c.fillText(sc, bx, by);
+  c.textAlign = 'left'; c.font = `800 ${tall ? 260 : 170}px ${F}`; c.fillStyle = '#4cd38a'; c.fillText(sc, bx, by);
   c.font = `600 ${tall ? 80 : 56}px ${F}`; c.fillStyle = '#9a9a9a'; c.fillText('/10', bx + sw + 8, by);
   c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `700 ${tall ? 56 : 40}px ${F}`; y = by + (tall ? 110 : 70); y += wrap(c, RES.verdict, W / 2, y, W - 160, tall ? 68 : 50);
   if (tall) {
